@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Getting started | MarkdownBound Documentation</title>
+  <link rel="stylesheet" href="../bootstrap-grid.min.css">
+  <link rel="stylesheet" href="../styles.css?v=22">
+  <script src="../site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="../">Home</a>
+          <a href="../features.html">Features</a>
+          <a href="./" aria-current="true">Documentation</a>
+          <a href="../#faq">FAQ</a>
+          <a href="../get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <div class="container shell docs-layout">
+    <aside class="docs-sidebar" id="topics" tabindex="-1">
+      <nav aria-label="Documentation topics">
+        <a href="./">Documentation home</a>
+        <p>Start here</p>
+        <ul>
+          <li><a href="getting-started.html" aria-current="page">Getting started</a></li>
+        </ul>
+        <p>Use MarkdownBound</p>
+        <ul>
+          <li><a href="writing.html">Writing and editing</a></li>
+          <li><a href="notebooks.html">Notebooks and file management</a></li>
+          <li><a href="metadata.html">Links, tags and metadata</a></li>
+          <li><a href="search.html">Search and information retrieval</a></li>
+          <li><a href="planning.html">Tasks, dates and planning</a></li>
+          <li><a href="workspace.html">Workspace and customization</a></li>
+          <li><a href="export.html">Export and publishing</a></li>
+        </ul>
+        <p>Files and reference</p>
+        <ul>
+          <li><a href="storage.html">Files, storage and interoperability</a></li>
+          <li><a href="saving.html">Saving, conflicts and recovery</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="doc-content">
+      <a class="docs-topics-link" href="#topics">Documentation topics</a>
+      <h1>Getting started</h1>
+      <nav class="doc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#system-requirements-and-installation">System requirements and installation</a></li>
+          <li><a href="#open-or-create-a-notebook">Open or create a notebook</a></li>
+          <li><a href="#write-your-first-note">Write your first note</a></li>
+          <li><a href="#find-your-way-around">Find your way around</a></li>
+        </ul>
+      </nav>
+<p>MarkdownBound is a macOS editor for notebooks made from local folders of Markdown files. A notebook can be an existing directory with years of notes or a new, empty folder.</p>
+<h2 id="system-requirements-and-installation">System requirements and installation</h2>
+<p>MarkdownBound requires a Mac and uses the system’s WebKit. The 0.2.1 app bundle declares macOS 10.13 as its minimum. This is the bundle’s deployment setting. Operation on the oldest macOS versions has not been verified. The local build produces a bundle for the architecture of the Mac that builds it. The Apple silicon disk image is labeled <code>aarch64</code>.</p>
+<p>If you have a trusted MarkdownBound disk image, open it and drag <strong>MarkdownBound.app</strong> to Applications. If you have the app bundle directly, copy it to Applications. Quit the app before replacing an older copy. See <a href="../get-the-app.html">Get the app</a> for public availability.</p>
+<h2 id="open-or-create-a-notebook">Open or create a notebook</h2>
+<ol>
+<li>Choose <strong>File → Open Folder…</strong> (⌘O).</li>
+<li>Select the directory that should serve as the notebook root. Choose a folder containing existing Markdown files, or create an empty folder in Finder and select it.</li>
+<li>Select a folder in the sidebar, then select a document from the list.</li>
+</ol>
+<p>Open another folder the same way to keep separate notebooks available. The folder selected in the sidebar determines which notebook is active.</p>
+<h2 id="write-your-first-note">Write your first note</h2>
+<ol>
+<li>Select a destination folder in the sidebar.</li>
+<li>Click <strong>New document</strong> in the document list. Type the filename in the selected field and press Return. Escape keeps the default filename.</li>
+<li>Type in the editor. For example, add a heading with <code># Project notes</code> and a task with <code>- [ ] Review the draft</code>.</li>
+<li>Wait for autosave or choose <strong>File → Save</strong> (⌘S). The document is a regular <code>.md</code> file in the chosen folder.</li>
+</ol>
+<h2 id="find-your-way-around">Find your way around</h2>
+<p>The sidebar contains folders, tags and notebook-wide views. The document list shows the current folder or the selected view’s results. The editor shows the selected note. Use the note actions beside the editor to switch between Live Preview and Markdown View or to open Properties.</p>
+<p><img src="../images/editor.webp" alt="MarkdownBound with the notebook sidebar, document list and editor visible"></p>
+<p>Start with <a href="writing.html#editing-views">Writing and editing</a> or learn more about <a href="notebooks.html#folder-navigation">notebook navigation</a>.</p>
+    </main>
+  </div>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

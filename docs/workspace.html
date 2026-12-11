@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Workspace and customization | MarkdownBound Documentation</title>
+  <link rel="stylesheet" href="../bootstrap-grid.min.css">
+  <link rel="stylesheet" href="../styles.css?v=22">
+  <script src="../site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="../">Home</a>
+          <a href="../features.html">Features</a>
+          <a href="./" aria-current="true">Documentation</a>
+          <a href="../#faq">FAQ</a>
+          <a href="../get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <div class="container shell docs-layout">
+    <aside class="docs-sidebar" id="topics" tabindex="-1">
+      <nav aria-label="Documentation topics">
+        <a href="./">Documentation home</a>
+        <p>Start here</p>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <p>Use MarkdownBound</p>
+        <ul>
+          <li><a href="writing.html">Writing and editing</a></li>
+          <li><a href="notebooks.html">Notebooks and file management</a></li>
+          <li><a href="metadata.html">Links, tags and metadata</a></li>
+          <li><a href="search.html">Search and information retrieval</a></li>
+          <li><a href="planning.html">Tasks, dates and planning</a></li>
+          <li><a href="workspace.html" aria-current="page">Workspace and customization</a></li>
+          <li><a href="export.html">Export and publishing</a></li>
+        </ul>
+        <p>Files and reference</p>
+        <ul>
+          <li><a href="storage.html">Files, storage and interoperability</a></li>
+          <li><a href="saving.html">Saving, conflicts and recovery</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="doc-content">
+      <a class="docs-topics-link" href="#topics">Documentation topics</a>
+      <h1>Workspace and customization</h1>
+      <nav class="doc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#appearance-and-typography">Appearance and typography</a></li>
+          <li><a href="#panes-and-sidebar">Panes and sidebar</a></li>
+          <li><a href="#document-stacks">Document stacks</a></li>
+          <li><a href="#independent-document-windows">Independent document windows</a></li>
+        </ul>
+      </nav>
+<h2 id="appearance-and-typography">Appearance and typography</h2>
+<p>Open <strong>MarkdownBound → Settings…</strong> (⌘,). Changes apply to the editor without changing the Markdown source.</p>
+<table aria-label="Appearance and typography">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color scheme</td>
+<td>System, Light, Dark</td>
+</tr>
+<tr>
+<td>Editor font</td>
+<td>System Sans, Serif, Monospace, or an installed font</td>
+</tr>
+<tr>
+<td>Editor font size</td>
+<td>14, 16, 18, 20 or 24</td>
+</tr>
+<tr>
+<td>Line spacing</td>
+<td>Compact, Standard, Relaxed</td>
+</tr>
+<tr>
+<td>Page margins</td>
+<td>Compact, Standard, Wide</td>
+</tr>
+<tr>
+<td>Maximum text width</td>
+<td>640, 840 or 1080 px, or Full width</td>
+</tr>
+</tbody>
+</table>
+<h2 id="panes-and-sidebar">Panes and sidebar</h2>
+<p>Use the toolbar buttons or <strong>View → Show/Hide Sidebar</strong> and <strong>Show/Hide Document List</strong> to control the navigation panes. Drag the dividers to resize panes. With a divider focused, use Left or Right Arrow for keyboard resizing.</p>
+<p>Drag sidebar section headers to reorder them. The sidebar context menus let you hide sections and restore their visibility. Use the Tags disclosure to collapse the tag list. <strong>View → Calendar</strong> toggles the calendar.</p>
+<p><strong>View → Toggle Editor-Only Layout</strong> (⌘1) switches between the usual notebook layout and the editor alone. <strong>View → Focus Mode</strong> (⇧⌘J) emphasizes the current writing area. Use <strong>View → Line Numbers</strong> for numbered lines. Switch to <a href="writing.html#editing-views">Markdown View</a> for the full source.</p>
+<p>Appearance, pane sizes, sidebar arrangement and other display choices persist locally. Pins and expanded folders are kept per notebook. See <a href="storage.html#preferences-and-workspace-data">preferences and workspace data</a>.</p>
+<h2 id="document-stacks">Document stacks</h2>
+<p>Command-click document rows to toggle individual notes in the selection. Shift-click to select a range. The editor area stacks selected notes and tracks an active note for commands such as Save and Export. Click a note’s editor to make it active. Larger selections load editors as needed, so the stack remains browsable.</p>
+<h2 id="independent-document-windows">Independent document windows</h2>
+<p>Open the note’s row menu and choose <strong>Open in New Window</strong>. In the separate window, use <strong>Window → Keep on Top</strong> to float it above other windows. Toggle the command again to return to normal window ordering.</p>
+<p>One window owns editing for a file at a time. Another window can show the same document while editing is held elsewhere. Focus the other editor to request control. On handoff, the windows coordinate autosave and transfer the working draft and undo history. Watch for the read-only indication if the previous window still owns the edit. If a window has pending edits, save or copy them before closing or navigating away.</p>
+    </main>
+  </div>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

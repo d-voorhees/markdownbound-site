@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Writing and editing | MarkdownBound Documentation</title>
+  <link rel="stylesheet" href="../bootstrap-grid.min.css">
+  <link rel="stylesheet" href="../styles.css?v=22">
+  <script src="../site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="../">Home</a>
+          <a href="../features.html">Features</a>
+          <a href="./" aria-current="true">Documentation</a>
+          <a href="../#faq">FAQ</a>
+          <a href="../get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <div class="container shell docs-layout">
+    <aside class="docs-sidebar" id="topics" tabindex="-1">
+      <nav aria-label="Documentation topics">
+        <a href="./">Documentation home</a>
+        <p>Start here</p>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <p>Use MarkdownBound</p>
+        <ul>
+          <li><a href="writing.html" aria-current="page">Writing and editing</a></li>
+          <li><a href="notebooks.html">Notebooks and file management</a></li>
+          <li><a href="metadata.html">Links, tags and metadata</a></li>
+          <li><a href="search.html">Search and information retrieval</a></li>
+          <li><a href="planning.html">Tasks, dates and planning</a></li>
+          <li><a href="workspace.html">Workspace and customization</a></li>
+          <li><a href="export.html">Export and publishing</a></li>
+        </ul>
+        <p>Files and reference</p>
+        <ul>
+          <li><a href="storage.html">Files, storage and interoperability</a></li>
+          <li><a href="saving.html">Saving, conflicts and recovery</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="doc-content">
+      <a class="docs-topics-link" href="#topics">Documentation topics</a>
+      <h1>Writing and editing</h1>
+      <nav class="doc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#editing-views">Editing views</a></li>
+          <li><a href="#markdown-syntax">Markdown syntax</a></li>
+          <li><a href="#images-attachments-and-paste">Images, attachments and paste</a></li>
+          <li><a href="#calculations">Calculations</a></li>
+          <li><a href="#statistics-and-revision">Statistics and revision</a></li>
+        </ul>
+      </nav>
+<h2 id="editing-views">Editing views</h2>
+<p><strong>Live Preview</strong> formats Markdown directly in the editor. Place the cursor on formatted text to reveal the active line’s delimiters. A selection can reveal several lines. Tables and fenced code can expose an entire block while you edit it.</p>
+<p>Choose <strong>Markdown View</strong> from the note actions to show the entire source, including YAML frontmatter. Choose <strong>Live Preview</strong> to return to hybrid editing. Both views use the same draft and history. With the editor focused, use ⌘Z to undo and ⇧⌘Z to redo. Click a rendered checkbox to change its Markdown marker. For notebook-wide checkbox behavior, see <a href="planning.html#tasks">Tasks</a>.</p>
+<h2 id="markdown-syntax">Markdown syntax</h2>
+<table aria-label="Markdown syntax">
+<thead>
+<tr>
+<th>Write</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heading</td>
+<td><code>## Decisions</code></td>
+</tr>
+<tr>
+<td>Emphasis, strong text, strikethrough</td>
+<td><code>*word*</code>, <code>**word**</code>, <code>~~word~~</code></td>
+</tr>
+<tr>
+<td>Bullet or numbered list</td>
+<td><code>- Item</code>, <code>1. Item</code>; indent nested items</td>
+</tr>
+<tr>
+<td>Checklist</td>
+<td><code>- [ ] Review</code>, <code>- [x] Reviewed</code></td>
+</tr>
+<tr>
+<td>Block quote or horizontal rule</td>
+<td><code>&gt; Quoted text</code>, <code>---</code> on its own line</td>
+</tr>
+<tr>
+<td>Link or local image</td>
+<td><code>[Label](https://example.com)</code>, <code>![Alt text](attachments/map.png)</code></td>
+</tr>
+<tr>
+<td>Inline code</td>
+<td>A pair of backticks around the code</td>
+</tr>
+</tbody>
+</table>
+<p>Separate paragraphs with a blank line. For a table, separate cells with pipes and put a delimiter row under the headings. Colons in the delimiter row set alignment.</p>
+<pre><code class="language-markdown">| Item | Quantity |
+| --- | ---: |
+| Proofs | 12 |
+</code></pre>
+<p>Start and end a code fence with three backticks. Add a language after the opening fence, such as <code>js</code>, to request syntax highlighting. Unrecognized languages use plain code in rendered exports. Dollar-delimited TeX is handled by the <a href="export.html#math-code-and-links">export renderer</a>. The desktop editor does not typeset TeX.</p>
+<h2 id="images-attachments-and-paste">Images, attachments and paste</h2>
+<ol>
+<li>Place the cursor where the image should appear and choose <strong>Edit → Import Image…</strong>.</li>
+<li>Confirm the attachment folder beside the note. The default is <code>attachments</code> and the app remembers the most recent successful choice.</li>
+<li>Select a local PNG, JPEG, GIF or WebP. MarkdownBound copies the image and inserts an image reference using a relative path. Replace the default alt text with a description.</li>
+</ol>
+<p>Undo removes the inserted Markdown reference. The imported file stays in the attachment folder. To keep images working when archiving or moving a note, preserve the relative folder structure or update its image paths. If the note changes while the image picker is open, the copied file may need to be referenced manually.</p>
+<p>Paste formatted clipboard text with ⌘V to convert supported formatting into Markdown. <strong>Edit → Toggle Plain Text Paste</strong> switches normal pasting to plain text. When you copy files in Finder and paste them into a note, their basenames are inserted as text, one per line. Undo removes the inserted names. Use Import Image when you need a copied asset and a working image reference.</p>
+<h2 id="calculations">Calculations</h2>
+<p>Enter one assignment per line, above the expression that uses it. Names start with a letter or underscore and can contain letters, digits and underscores. An assignment can use earlier valid names.</p>
+<pre><code class="language-text">hours = 24
+rate = 125
+reserve = 10%
+hours * rate * (1 + reserve) =
+</code></pre>
+<p>Leave the cursor immediately after the final equals sign at the end of the line. Press Return when the result appears to insert it into the document. An inserted number is ordinary text. To recalculate after changing an assumption, remove the old result and return the cursor to the equals sign.</p>
+<p>The evaluator supports decimal numbers, comma-grouped thousands, addition, subtraction, multiplication, division, parentheses, unary signs and postfix percentages. For example, <code>12.5%</code> means <code>0.125</code>. Expressions are limited to 240 characters, and assignment discovery checks at most the first 10,000 preceding document lines. Unknown names, invalid expressions, unsupported operators and nonfinite results such as division by zero produce no suggestion. Displayed results use up to eight fractional digits.</p>
+<h2 id="statistics-and-revision">Statistics and revision</h2>
+<p>Open <strong>Statistics</strong> beside the editor for word, character and paragraph counts and estimated reading time. Reading time rounds up from 225 words per minute. Counts reflect parsed text. The creation and modification dates come from the filesystem and are separate from dates written in the note.</p>
+<p>Use <a href="search.html#find-and-replace">Find and Replace</a> to revise repeated text in the current note.</p>
+    </main>
+  </div>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

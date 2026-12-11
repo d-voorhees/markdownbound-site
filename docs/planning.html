@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Tasks, dates and planning | MarkdownBound Documentation</title>
+  <link rel="stylesheet" href="../bootstrap-grid.min.css">
+  <link rel="stylesheet" href="../styles.css?v=22">
+  <script src="../site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="../">Home</a>
+          <a href="../features.html">Features</a>
+          <a href="./" aria-current="true">Documentation</a>
+          <a href="../#faq">FAQ</a>
+          <a href="../get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <div class="container shell docs-layout">
+    <aside class="docs-sidebar" id="topics" tabindex="-1">
+      <nav aria-label="Documentation topics">
+        <a href="./">Documentation home</a>
+        <p>Start here</p>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <p>Use MarkdownBound</p>
+        <ul>
+          <li><a href="writing.html">Writing and editing</a></li>
+          <li><a href="notebooks.html">Notebooks and file management</a></li>
+          <li><a href="metadata.html">Links, tags and metadata</a></li>
+          <li><a href="search.html">Search and information retrieval</a></li>
+          <li><a href="planning.html" aria-current="page">Tasks, dates and planning</a></li>
+          <li><a href="workspace.html">Workspace and customization</a></li>
+          <li><a href="export.html">Export and publishing</a></li>
+        </ul>
+        <p>Files and reference</p>
+        <ul>
+          <li><a href="storage.html">Files, storage and interoperability</a></li>
+          <li><a href="saving.html">Saving, conflicts and recovery</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="doc-content">
+      <a class="docs-topics-link" href="#topics">Documentation topics</a>
+      <h1>Tasks, dates and planning</h1>
+      <nav class="doc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#calendar">Calendar</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#natural-language-dates">Natural-language dates</a></li>
+        </ul>
+      </nav>
+<p>A Markdown checkbox can carry a due date, and a date in prose can mark an event. Each planning view is scoped to the active notebook.</p>
+<h2 id="tasks">Tasks</h2>
+<p>Write a Markdown list item with a checkbox marker. Put the due date on the checkbox line itself. The first date on that line supplies the due date.</p>
+<pre><code class="language-markdown">Draft review @2026-12-12
+
+- [ ] Send the draft @2026-12-11
+- [ ] Check the references
+- [x] Gather feedback @2026-12-09
+</code></pre>
+<p>Open <strong>Tasks</strong> in the sidebar. Open items appear under Overdue, Today, Upcoming or Undated. Dated items sort by date within their group, with note titles breaking ties. Select an item to jump to the originating note and line. In an editable note, completing a task changes its marker to <code>[x]</code>, so it leaves Tasks. Dated completed tasks still appear in Calendar. In a read-only notebook, a task toggle can apply for the current session without writing to disk.</p>
+<h2 id="calendar">Calendar</h2>
+<p>Show <strong>Calendar</strong> from the View menu. Dots mark days with indexed dates. Select a day to show matching notes and their folders, then open a match to jump to the dated line. Use the month controls to browse, the month and year header to jump, or <strong>Today</strong> to return to the current date. Clicking a valid date token in a note takes you to its day.</p>
+<p><img src="../images/calendar.webp" alt="December calendar with a selected date, matching notes, and the selected note in the editor"></p>
+<h2 id="agenda">Agenda</h2>
+<p>Open <strong>Agenda</strong> from the sidebar or <strong>Go → Agenda</strong> (⌥⌘A). Select a dated prose entry to jump to its source. Entries are chronological, with past events first. Dated checkbox lines supply task deadlines. Headings can provide Calendar dates without producing Agenda entries.</p>
+<h2 id="natural-language-dates">Natural-language dates</h2>
+<p>Type <code>@</code> followed by a phrase and press Return with a suggestion selected. The editor replaces the phrase with <code>@YYYY-MM-DD</code>. <strong>Edit → Insert Date…</strong> opens a date picker with a <strong>Today</strong> button. You can also type a valid fixed token directly.</p>
+<table aria-label="Natural-language dates">
+<thead>
+<tr>
+<th>Phrase</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@today</code>, <code>@tomorrow</code>, <code>@yesterday</code></td>
+<td>The local calendar day, or one day forward or back</td>
+</tr>
+<tr>
+<td>Weekday or prefix, such as <code>@fr</code></td>
+<td>The next occurrence of each matching weekday, a week ahead when it is already that weekday</td>
+</tr>
+<tr>
+<td><code>@next week</code></td>
+<td>The following Monday, a week ahead when today is Monday</td>
+</tr>
+<tr>
+<td><code>@next month</code></td>
+<td>The same day next month, clamped to its last day</td>
+</tr>
+<tr>
+<td><code>@in 3 days</code>, <code>@in 2 weeks</code></td>
+<td>A positive count of up to four digits followed by day(s) or week(s)</td>
+</tr>
+</tbody>
+</table>
+<p>Suggestions use your Mac’s local calendar date at entry. The resulting token is fixed and has no time of day or timezone. Use a space before a token and separate it from surrounding words. Suggestions and date links are suppressed in code and links. The notebook index reads Markdown body content, so dates in fenced examples or YAML do not act as planning entries. See <a href="storage.html#file-types-and-limits">indexing limits</a> if a valid entry is missing.</p>
+    </main>
+  </div>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

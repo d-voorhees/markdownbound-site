@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Troubleshooting | MarkdownBound Documentation</title>
+  <link rel="stylesheet" href="../bootstrap-grid.min.css">
+  <link rel="stylesheet" href="../styles.css?v=22">
+  <script src="../site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="../">Home</a>
+          <a href="../features.html">Features</a>
+          <a href="./" aria-current="true">Documentation</a>
+          <a href="../#faq">FAQ</a>
+          <a href="../get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <div class="container shell docs-layout">
+    <aside class="docs-sidebar" id="topics" tabindex="-1">
+      <nav aria-label="Documentation topics">
+        <a href="./">Documentation home</a>
+        <p>Start here</p>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <p>Use MarkdownBound</p>
+        <ul>
+          <li><a href="writing.html">Writing and editing</a></li>
+          <li><a href="notebooks.html">Notebooks and file management</a></li>
+          <li><a href="metadata.html">Links, tags and metadata</a></li>
+          <li><a href="search.html">Search and information retrieval</a></li>
+          <li><a href="planning.html">Tasks, dates and planning</a></li>
+          <li><a href="workspace.html">Workspace and customization</a></li>
+          <li><a href="export.html">Export and publishing</a></li>
+        </ul>
+        <p>Files and reference</p>
+        <ul>
+          <li><a href="storage.html">Files, storage and interoperability</a></li>
+          <li><a href="saving.html">Saving, conflicts and recovery</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="doc-content">
+      <a class="docs-topics-link" href="#topics">Documentation topics</a>
+      <h1>Troubleshooting</h1>
+      <nav class="doc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#opening-a-folder-and-finding-notes">Opening a folder and finding notes</a></li>
+          <li><a href="#broken-links-and-missing-images">Broken links and missing images</a></li>
+          <li><a href="#properties-cannot-be-saved">Properties cannot be saved</a></li>
+          <li><a href="#missing-dates-or-unexpected-dates">Missing dates or unexpected dates</a></li>
+          <li><a href="#search-does-not-show-the-expected-match">Search does not show the expected match</a></li>
+          <li><a href="#read-only-notes-conflicts-and-recovery">Read-only notes, conflicts and recovery</a></li>
+          <li><a href="#export-failed-or-omitted-content">Export failed or omitted content</a></li>
+        </ul>
+      </nav>
+<h2 id="opening-a-folder-and-finding-notes">Opening a folder and finding notes</h2>
+<p>If a folder will not open, choose the intended directory with <strong>File → Open Folder…</strong> and check that your macOS account has access. If a note is missing from the list, confirm you selected its containing folder and that the file has a <code>.md</code> extension. Press ⌘R after moves or external changes. Hidden or symlinked items do not appear in the normal tree. See <a href="storage.html#file-types-and-limits">file types and limits</a>.</p>
+<h2 id="broken-links-and-missing-images">Broken links and missing images</h2>
+<p>An ambiguous wikilink needs a more specific path. For a missing target, search for the file and update the link if it was renamed or moved. Compare the possible <a href="metadata.html#wikilinks">link paths and precedence</a>.</p>
+<p>For an image, check the reference from the note’s containing folder and confirm the image is a supported local file inside the notebook. If you moved a note with attachments, restore the relative path or change the reference. See <a href="writing.html#images-attachments-and-paste">image import</a> and <a href="export.html#images-and-destinations">export image limits</a>.</p>
+<h2 id="properties-cannot-be-saved">Properties cannot be saved</h2>
+<p>Check for matching <code>---</code> delimiters and a YAML mapping with unique keys. For panel edits to tags, enter a list of strings. If the panel rejects a complex edit, switch to Markdown View and edit the frontmatter directly. Reopen Properties to refresh the values after changing the source. See <a href="metadata.html#properties-panel">Properties panel</a>.</p>
+<h2 id="missing-dates-or-unexpected-dates">Missing dates or unexpected dates</h2>
+<p>Check that the expression was accepted and replaced with a valid <code>@YYYY-MM-DD</code> token. A task deadline goes on the checkbox line. Agenda reads dated prose, and a completed task remains available in Calendar. Weekdays resolve forward using your Mac’s local day. If the token is in code or the source exceeds the indexing limits, it may be absent from the planning views. See <a href="planning.html#natural-language-dates">date syntax</a>.</p>
+<h2 id="search-does-not-show-the-expected-match">Search does not show the expected match</h2>
+<p>Select the correct root, submit the query and check whether <strong>Whole word</strong> is enabled. A result without an excerpt may match only the path. Save pending edits before searching disk content, or use Find to search the editor draft. See <a href="search.html#notebook-search">search behavior</a>.</p>
+<h2 id="read-only-notes-conflicts-and-recovery">Read-only notes, conflicts and recovery</h2>
+<p>Check folder and file permissions and whether another MarkdownBound window owns the edit. If a disk change conflicts with your draft, copy unsaved text before choosing a version. If a write was interrupted, use <strong>File → Show Save Recovery Files</strong> and compare the available text with the current disk file. Follow <a href="saving.html#locate-and-use-recovery-records">the recovery steps</a> before replacing anything.</p>
+<h2 id="export-failed-or-omitted-content">Export failed or omitted content</h2>
+<p>Check that the destination is writable and try a new filename or a folder outside the notebook. Read the omission messages and check the source image paths. Word export omits images by design. Review <a href="export.html#format-comparison">format options and destination restrictions</a>.</p>
+    </main>
+  </div>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

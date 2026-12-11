@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MarkdownBound is a macOS notebook for local Markdown files, with a hybrid editor, folder navigation, a calendar and task index, and six export formats.">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>MarkdownBound | Work directly in plain Markdown</title>
+  <link rel="stylesheet" href="bootstrap-grid.min.css">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script src="site.js?v=7" defer></script>
+  <script src="demo.js?v=3" defer></script>
+  <script src="home-showcases.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="features.html">Features</a><a href="#how">How it works</a><a href="docs/">Documentation</a><a href="#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="./">Home</a>
+          <a href="features.html">Features</a>
+          <a href="docs/">Documentation</a>
+          <a href="./#faq">FAQ</a>
+          <a href="get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <main id="main">
+    <section class="feature-cream">
+      <div class="hero container shell">
+
+        <h1>Markdown files. A whole new way to work with them.</h1>
+        <div class="intro">
+          <p>MarkdownBound brings writing, research, knowledge management and planning together in a powerful desktop notebook for Mac.</p>
+          <p>Write in a hybrid Markdown editor, build connections between documents, organize extensive collections of information, and manage tasks and dates across your notes.</p>
+          <p>All without giving up the simplicity, portability and ownership of ordinary Markdown files.</p>
+        </div>
+        <div class="actions"><a class="button" href="#features">Explore the notebook</a><a class="secondary" href="get-the-app.html">Coming soon for Mac</a></div>
+        <figure class="app-figure hero-app">
+          <img src="images/editor.webp" width="1200" height="800" fetchpriority="high" alt="MarkdownBound displaying an expanded folder tree, file previews, a calendar, and an exhibition catalogue with formatted headings, links and a line of editable Markdown.">
+          <figcaption>The sidebar shows the folder hierarchy and calendar. The document list previews nearby notes, and the editor displays formatted Markdown with source syntax visible on the active line.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="feature-blue home-guide-band">
+      <nav id="features" class="guide-nav container shell" aria-label="On this page">
+        <a href="#writing">Writing</a><a href="#tasks">Tasks</a><a href="#dates">Calendar and Agenda</a><a href="#files">Your files</a><a href="#references">Connected notes</a><a href="#folders">Workspace</a><a href="#sharing">Export</a><a href="#applications">Use cases</a>
+      </nav>
+    </div>
+
+    <section id="writing" class="chapter feature-white" aria-labelledby="writing-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">Hybrid Markdown editing</p><h2 id="writing-heading">Read what you're writing. Edit what you need.</h2></div>
+        <div class="reading-grid">
+          <div>
+            <p>Read the structure of a long draft while you work on the syntax of a heading, link, or passage. In Live Preview, moving the cursor onto a formatted line exposes its Markdown for editing. Move away and the line renders again. This makes it possible to edit a technical reference or a chapter without losing the structure around the passage.</p>
+            <p>That makes a difference even in a short meeting note. A heading, a link and a couple of checkboxes are easy to recognize while you scan. When you need to change the heading level or checkbox marker, the characters are where you expect to find them. There’s no separate preview pane to keep aligned as you work down the document.</p>
+            <p>Tables and fenced code can behave as blocks. Enter a rendered table to edit its Markdown rows, or switch to Markdown View to inspect the whole file, including frontmatter, in one pass. Both views work with the same draft and undo history. You can write in the view that suits the passage and still have ordinary Markdown when you save.</p>
+          </div>
+          <figure class="line-example">
+            <div class="figure-bar">Live Preview · Reveal Markdown on a line</div>
+            <div class="sample-lines" role="group" aria-label="Reveal Markdown for a sample line">
+              <button type="button" class="sample-line sample-heading" data-markdown-line aria-pressed="false"><span>After Hours catalogue</span><code hidden># After Hours catalogue</code></button>
+              <button type="button" class="sample-line" data-markdown-line aria-pressed="false"><span>The <strong>opening sequence</strong> follows the night-shift workers from the loading dock to the pressroom.</span><code hidden>The **opening sequence** follows the night-shift workers from the loading dock to the pressroom.</code></button>
+              <button type="button" class="sample-line sample-heading" data-markdown-line aria-pressed="false"><span>Editorial review</span><code hidden>## Editorial review</code></button>
+              <button type="button" class="sample-line" data-markdown-line aria-pressed="false"><span>See <u>Project brief</u> for the scope.</span><code hidden>See [[project-brief|Project brief]] for the scope.</code></button>
+            </div>
+            <figcaption>Select a line to reveal its Markdown while the surrounding lines stay formatted. In the Mac editor, moving the cursor controls the reveal.</figcaption>
+          </figure>
+        </div>
+        <div id="formatting" class="editorial-note">
+          <h3>From simple notes to complex documents</h3>
+          <p>Use blockquotes for source material, nested lists for procedures, tables for inventories, and highlighted code fences for examples. Local image references can show a map next to the text that explains it. If you import an image, MarkdownBound copies it to an attachment folder and inserts a relative reference, so you can keep the image with the note. Formatted clipboard content can be converted into Markdown, or pasted as plain text when the wording is all you need.</p>
+        </div>
+        <p class="chapter-action"><a class="secondary" href="features.html#writing">Editor and formatting details</a></p>
+      </div>
+    </section>
+
+    <section id="tasks" class="chapter feature-blue" aria-labelledby="tasks-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">Notebook-wide tasks</p><h2 id="tasks-heading">Your notes are also your plans</h2></div>
+        <div class="reading-grid">
+          <div><p>Keep follow-up actions alongside the meeting notes, decisions, and discussions that generated them. Add checkboxes to project briefs, research notes, and technical checklists where you already record the details. Tasks can be captured anywhere in your notebook.</p>
+          <p>Tasks gathers open checkboxes across the active notebook. Track both dated and undated work in Overdue, Today, Upcoming, and Undated, with each item still in its original file.</p></div>
+          <div><p>Select a task to return directly to its source line and review the decision or exception behind it. Completing a task in an editable note updates the Markdown checkbox, leaving a record in the file.</p>
+          <p>An open question in a research note and a verification step in a release checklist can appear in one list without being moved out of their documents.</p></div>
+        </div>
+      <figure class="showcase" id="demo" aria-label="Interactive task example using sample Markdown files">
+        <div class="window">
+          <div class="window-bar"><span>After Hours notebook</span><span class="window-label">Interactive example</span></div>
+          <div class="window-body">
+            <aside class="notebook-nav" aria-label="Sample notebook">
+              <button class="note-button tasks-toggle" type="button" id="show-tasks" aria-pressed="true">Tasks <span id="task-count">3</span></button>
+              <div class="folder-label">Project notes</div>
+              <button class="note-button" type="button" data-note="brief" aria-pressed="false">Project brief</button>
+              <button class="note-button" type="button" data-note="meeting" aria-pressed="false">Meeting notes</button>
+              <button class="note-button" type="button" data-note="release" aria-pressed="false">Release checklist</button>
+            </aside>
+            <div class="editor">
+              <div class="editor-top"><span id="filename">Across this notebook</span><div class="switch" id="mode-switch" aria-label="Preview mode" hidden><button type="button" data-mode="read" aria-pressed="true">Read</button><button type="button" data-mode="source" aria-pressed="false">Source</button></div></div>
+              <div id="note-content" class="note-content" aria-live="polite">
+                <h2>Open tasks</h2>
+                <p>Open a task to see the line it came from.</p>
+                <div id="task-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Choose a task to open its original note at the checkbox. Use Read and Source to inspect the same sample note in each view.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section id="dates" class="chapter feature-cream" aria-labelledby="dates-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">Calendar and Agenda</p><h2 id="dates-heading">Give your documents a sense of time</h2></div>
+        <div class="reading-grid">
+          <div><p>A review can be scheduled in a brief, an appointment recorded in personal notes, and a deadline attached to a checklist item. Give each one an explicit date token, such as <code>@2026-12-09</code>, and it becomes a way to find the note again. The date still reads as part of the text when someone opens the file elsewhere.</p>
+          <p>The position of the token determines how the notebook uses it. A dated line of prose contributes an event. A date on a checkbox supplies its deadline. Date suggestions let you type a phrase like <code>@next week</code> and commit a fixed date, so the note keeps the intended date as time passes.</p>
+          <p>Calendar answers which notes refer to a selected day, including dated checkboxes you’ve already completed. Agenda reads dated events in order and keeps past events available. Tasks answers what remains open, including work with no date at all. The three views complement one another, and each result can take you back to its source.</p></div>
+          <figure class="line-example date-story">
+            <div class="figure-bar">December 2026 · Choose a date</div>
+            <details name="sample-date" open>
+              <summary>December 9</summary>
+              <p><strong>Calendar</strong> includes the meeting notes. <strong>Tasks</strong> includes the open photo-credit check due that day.</p>
+              <a class="secondary" href="#demo" data-open-sample="meeting">Open the photo-credit task in its note</a>
+              <pre><code>meeting-notes.md
+- [ ] Confirm the photo credits @2026-12-09</code></pre>
+            </details>
+            <details name="sample-date">
+              <summary>December 11</summary>
+              <p><strong>Calendar</strong> includes the project brief. Its open deadline appears in <strong>Tasks</strong>.</p>
+              <a class="secondary" href="#demo" data-open-sample="brief">Open the draft revision in its note</a>
+              <pre><code>- [ ] Revise the opening section @2026-12-11</code></pre>
+            </details>
+            <details name="sample-date">
+              <summary>December 12</summary>
+              <p><strong>Calendar</strong> includes the editorial review note. The review meeting also appears in <strong>Agenda</strong>.</p>
+              <pre><code>editorial-review.md
+Review meeting @2026-12-12</code></pre>
+            </details>
+            <figcaption>This browser example shows three selected dates and their Markdown source. The desktop Calendar provides a full month and shows matching folder paths.</figcaption>
+          </figure>
+        </div>
+        <figure class="app-figure">
+          <img src="images/calendar.webp" width="1200" height="800" loading="lazy" alt="MarkdownBound Calendar with December 12 selected, the matching review meeting in the document list, and its dated line in the editorial review note.">
+          <figcaption>In the desktop app, a calendar result opens the note containing the event. The folder path gives the result a place in the larger collection.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="files" class="chapter feature-white" aria-labelledby="files-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">File ownership and interoperability</p><h2 id="files-heading">Your folders are your notebooks</h2></div>
+        <div class="reading-grid">
+          <div><p>A research collection might contain years of notes, images and reading lists. A technical team might keep Markdown documentation alongside the project it describes. Open one of those directories in MarkdownBound and its subfolders become the notebook’s navigation. Existing files stay where they are, and their contents supply the task, tag and date views when the relevant syntax appears.</p>
+          <p>Use MarkdownBound alongside your existing editors, publishing tools, and development workflows. Open the same file in another editor or process it with a tool that reads Markdown. Keep the whole directory in your usual backup or in a repository you manage, with relative image references and supporting assets alongside the notes.</p></div>
+          <figure class="file-story">
+            <div class="figure-bar">One folder, several ways to use it</div>
+            <pre><code>project-notes/
+  project-brief.md
+  research.md
+  meeting-notes.md
+  requirements.md
+  attachments/</code></pre>
+            <ul>
+              <li><strong>MarkdownBound</strong> · Draft and navigate the notebook</li>
+              <li><strong>Text editor</strong> · Inspect or edit the same source</li>
+              <li><strong>Publishing tools</strong> · Process compatible Markdown</li>
+              <li><strong>Backup or version control</strong> · Keep copies and history with your own tools</li>
+            </ul>
+            <figcaption>These workflows work from the folder itself. The notebook’s views are derived from the documents it contains.</figcaption>
+          </figure>
+        </div>
+        <div class="editorial-note">
+          <h3>Work offline with locally accessible files</h3>
+          <p>The installed Mac app can edit and navigate local Markdown, gather notebook-wide tasks, browse tags, and build Calendar and Agenda views without an internet connection. The files remain directly accessible over the long term. Keep supporting assets in the same folder structure, and use your own editors, backup arrangements, and version-control tools with the same files.</p>
+        </div>
+        <div class="editorial-note">
+          <h3>Designed to coexist with your other tools</h3>
+          <p>MarkdownBound periodically checks for external changes while visible. Documents without unsaved edits can reload automatically when a change is detected. If a file changes while you have unsaved edits, saving pauses and keeps your draft available for review. Saves check the original revision, and interrupted or conflicting writes can leave recovery records available through Finder. Those records live in macOS application data, separate from your notebook.</p>
+        </div>
+        <p class="chapter-action"><a class="secondary" href="features.html#files">File handling and recovery details</a></p>
+      </div>
+    </section>
+
+    <section id="references" class="chapter feature-blue" aria-labelledby="references-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">Links and discovery</p><h2 id="references-heading">Build a connected body of knowledge</h2></div>
+        <div class="reading-grid">
+          <div><p>Folders establish a collection’s structure. Links, tags, and search let you work across it. In a research notebook, a synthesis can cite an interview or source note directly, while a review tag can bring together material stored in several projects.</p>
+          <p>Connect related documents using wikilinks. Use a title or filename for a nearby note, and qualify the target with a path when names collide. A visible label can remain readable in context even if the filename changes. An open document follows a rename. After renaming or moving a linked note, update its written target manually to preserve the reference.</p>
+          <p>Search helps when you know a phrase and have no link to follow. Notebook search can match filenames and contents, and a passage in the results helps you tell one match from another. Once you find the right document, find within the note to work through the occurrences in context.</p></div>
+          <figure class="line-example date-story">
+            <div class="figure-bar">A wikilink and its target</div>
+            <details open>
+              <summary>Read the link in context</summary>
+              <p>The opening caption uses the credit from the <u>loan notes</u>.</p>
+              <pre><code>[[Loan records|loan notes]]</code></pre>
+            </details>
+            <details>
+              <summary>After renaming the target</summary>
+              <p>Manually change the target to the new title or filename. The visible label remains “loan notes.”</p>
+              <pre><code>[[Lender correspondence|loan notes]]</code></pre>
+            </details>
+            <figcaption>The text before the pipe is the target. The text after it is the label that reads in the draft.</figcaption>
+          </figure>
+        </div>
+        <p class="chapter-action"><a class="secondary" href="features.html#references">Wikilinks, tags and search details</a></p>
+      </div>
+    </section>
+
+    <section id="folders" class="chapter feature-cream" aria-labelledby="folders-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">Desktop workspace</p><h2 id="folders-heading">A sophisticated desktop working environment</h2></div>
+        <nav class="workspace-jumps" aria-label="Desktop showcases">
+          <a href="#calculations">Calculations</a>
+          <a href="#metadata">Properties and tags</a>
+          <a href="#workspace">Editor customization</a>
+        </nav>
+        <div class="reading-grid workspace-example">
+          <p>The sidebar shows the folder structure, and the document list shows the notes inside the selected folder. Previews distinguish similar files before you open them, while the editor keeps the current document in view.</p>
+          <figure class="app-figure">
+            <img src="images/folders-detail.webp" width="534" height="370" loading="lazy" alt="Close-up of MarkdownBound showing the expanded After Hours folder tree and three catalogue and release note previews.">
+            <figcaption>The expanded folder tree and previews for notes in the selected folder.</figcaption>
+          </figure>
+        </div>
+        <div class="detail-grid">
+          <div><h3>Flexible document organization</h3><p>Expand folders to reach a collection at the level you want to work. Note previews help distinguish similar filenames before you open them. Sort by name, when a file was created, or when it was last changed. Pin the brief above a folder of evolving drafts so it stays available while the rest of the list can follow revision order.</p></div>
+          <div><h3>Manage multiple independent notebooks</h3><p>Create folders and notes from the notebook, reveal them in Finder, and move notes or subfolders by dragging within the active notebook. Keep separate top-level project folders open and switch between them. Searches and planning views follow the selected notebook, so a personal task list can stay separate from editorial work.</p></div>
+          <div id="controls"><h3>Designed for working on a Mac</h3><p>Use the Mac menus and shortcuts to move between operations without giving up your place. Use <kbd>⇧⌘F</kbd> for notebook search and <kbd>⌘F</kbd> within the note. <kbd>⌘1</kbd> expands the editor to fill the window, while <kbd>⌘2</kbd> toggles the document list.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculations" class="chapter feature-white" aria-labelledby="calculations-title">
+      <div class="container shell">
+        <div class="chapter-heading"><h2 id="calculations-title">Write documents that do the math</h2></div>
+        <div class="reading-grid">
+          <div>
+            <p>A project estimate is easier to review when the assumptions, calculation, and explanation are in the same document. Define named values for hours, rate, and reserve on separate lines, then use those names in an expression below them. Assignments can also refer to values defined earlier, so a subtotal can become an input to later calculations.</p>
+            <p>MarkdownBound supports addition, subtraction, multiplication, division, parentheses, and percentages. Place the cursor after the equals sign at the end of an expression to see a suggestion. Press Return to insert the number as ordinary text. Once accepted, the result stays as written when an input changes. Evaluate and accept the expression again when you want a new result.</p>
+            <p><a class="secondary" href="features.html#calculations">More about inline calculations</a></p>
+          </div>
+          <figure class="line-example home-showcase">
+            <div class="figure-bar">Project estimate</div>
+            <div class="home-example">
+              <p>Estimate the cost of 120 hours of work at a rate of 95, with a 15% contingency for review and revisions.</p>
+              <form id="estimate">
+                <div class="estimate-inputs">
+                  <label><code>hours =</code><input name="hours" type="number" min="0" step="any" value="120" required></label>
+                  <label><code>rate =</code><input name="rate" type="number" min="0" step="any" value="95" required></label>
+                  <label><code>reserve =</code><span><input name="reserve" type="number" min="0" step="any" value="15" aria-label="Reserve percentage" required> %</span></label>
+                </div>
+                <pre><code>hours * rate * (1 + reserve) = <span data-accepted></span></code></pre>
+                <output data-suggestion aria-live="polite">Suggested result 13,110</output>
+                <div class="example-controls">
+                  <button type="submit">Evaluate</button>
+                  <button type="button" data-insert-result>Insert result</button>
+                </div>
+              </form>
+            </div>
+            <figcaption>Change an input, evaluate, then insert the suggested amount. An inserted number stays in the sample line until you accept another result.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="metadata" class="chapter feature-blue" aria-labelledby="metadata-title">
+      <div class="container shell">
+        <div class="chapter-heading"><h2 id="metadata-title">Structured information. Ordinary files.</h2></div>
+        <div class="reading-grid">
+          <div>
+            <p>Store a research note’s author, a specification’s status, or a publishing category in YAML frontmatter. The resizable Properties panel puts supported names and values beside the document, where you can add, edit, or remove fields. Lists and objects can be entered as JSON. Use Markdown View to work directly with YAML syntax the panel cannot safely rewrite.</p>
+            <p>Inline tags belong in the passage where they matter. YAML tags describe the document as a whole. Both can contribute to the notebook’s Tags view. Other properties stay in the file for readers, scripts, and publishing tools. For example, keeping an author and review status in frontmatter lets compatible tools read the same metadata used by the writer. Notebook filtering here is based on tags. Custom fields such as author and status remain available in Properties and the source.</p>
+            <h3>Give your documents more capabilities</h3>
+            <p>Select multiple notes to add or remove a YAML tag and review the proposed changes before applying them. This helps mark a set of references for review without opening every file. Inline tags stay in the body. Statistics offers a separate view of the current note’s word count and estimated reading time.</p>
+            <p><a class="secondary" href="features.html#properties">More about YAML properties</a></p>
+          </div>
+          <figure class="line-example home-showcase" data-home-views>
+            <div class="figure-bar">Research note and its metadata</div>
+            <div class="home-example">
+              <div class="example-controls" role="group" aria-label="Metadata display">
+                <button type="button" data-home-choice="properties" aria-pressed="true">Properties</button>
+                <button type="button" data-home-choice="yaml" aria-pressed="false">YAML source</button>
+              </div>
+              <div class="metadata-example">
+                <article><h3>Interview synthesis</h3><p>Review the interview transcripts for recurring terms. Record alternative explanations before drawing conclusions.</p></article>
+                <dl class="metadata-values" data-home-view="properties">
+                  <div><dt>Status</dt><dd>In progress</dd></div>
+                  <div><dt>Type</dt><dd>Research</dd></div>
+                  <div><dt>Author</dt><dd>Alex</dd></div>
+                  <div><dt>Tags</dt><dd>research, review</dd></div>
+                </dl>
+                <pre data-home-view="yaml" hidden><code>---
+status: In progress
+type: Research
+author: Alex
+tags: [research, review]
+---</code></pre>
+              </div>
+              <details><summary>Preview a bulk tag change</summary><p>Adding <code>review</code> to two selected documents would update their YAML tags.</p><pre><code>interview-02.md → [research, review]
+summary-notes.md → [research, review]</code></pre></details>
+            </div>
+            <figcaption>Browser example of the same values in a Properties panel and in Markdown source.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="chapter feature-white" aria-labelledby="workspace-title">
+      <div class="container shell">
+        <div class="chapter-heading"><h2 id="workspace-title">Make the workspace your own</h2></div>
+        <div class="reading-grid">
+          <div>
+            <h3>A writing environment that adapts to your work</h3>
+            <p>Choose a narrower editor width for comfortable long-form writing, or give technical tables and code more space. Use fonts installed on your Mac and set the editor’s type size, line spacing, margins, and maximum width. Choose light, dark, or system appearance. Your workspace preferences persist separately from your files.</p>
+            <p>Resize the navigation panes, hide the sidebar or document list, and show or reorder supported sidebar sections to suit the size of your collection. Editor-only mode hides navigation and gives the page the window. Focus Mode emphasizes the current writing area and can be used with the navigation panes visible.</p>
+            <p>Markdown View exposes the whole source and can be paired with line numbers for reviewing a specific passage. These settings control different parts of the experience. You can write in a narrower editor-only layout, then open the source with line numbers for a technical review.</p>
+            <p><a class="secondary" href="features.html#workspace">Explore editor settings</a></p>
+          </div>
+          <figure class="line-example home-showcase" data-home-views>
+            <div class="figure-bar">One specification, three workspace layouts</div>
+            <div class="home-example">
+              <div class="example-controls" role="group" aria-label="Workspace layout">
+                <button type="button" data-home-choice="full" aria-pressed="true">Full notebook</button>
+                <button type="button" data-home-choice="focused" aria-pressed="false">Focused writing</button>
+                <button type="button" data-home-choice="source" aria-pressed="false">Source and lines</button>
+              </div>
+              <div class="configuration-preview" data-home-view="full">
+                <aside><strong>Documentation</strong><br>Planning<br>Specifications</aside>
+                <aside><strong>Specifications</strong><br>Import validation<br>Error messages</aside>
+                <article><h3>Import validation</h3><p>Return the <strong>accepted row count</strong> after validation. Record rejected rows with a reason.</p></article>
+              </div>
+              <article class="focused-preview" data-home-view="focused" hidden><h3>Import validation</h3><p>Return the <strong>accepted row count</strong> after validation. Record rejected rows with a reason.</p></article>
+              <pre data-home-view="source" hidden><code>1  # Import validation
+2
+3  Return the **accepted row count** after
+4  validation. Record rejected rows with a reason.</code></pre>
+            </div>
+            <figcaption>The focused example combines a narrower editor with navigation hidden. The source example shows Markdown View with line numbers enabled.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="sharing" class="chapter feature-blue" aria-labelledby="sharing-heading">
+      <div class="container shell">
+        <div class="chapter-heading"><p class="eyebrow">Export</p><h2 id="sharing-heading">Write once. Publish in multiple formats.</h2></div>
+        <p class="lede">Develop your work in Markdown and export it in the format your audience needs. A PDF supports page-by-page review, an editable Word file supports revision, and a TextBundle can carry the source with its images. Export uses the current draft, including unsaved changes, so you can review an exported copy before deciding whether to save the edits to the original.</p>
+        <dl class="format-list">
+          <div><dt>HTML</dt><dd>Send a standalone browser document with headings, standard links, code, and supported local images in one file. Rendered outputs omit frontmatter and display wikilink labels as text.</dd></div>
+          <div><dt>PDF</dt><dd>Prepare a fixed-layout copy for print or page-by-page review. Choose paper size, margins, typeface and text size before saving.</dd></div>
+          <div><dt>Word</dt><dd>Hand an editable document to someone working in a word processor. Word export converts the formatted text and reports omitted images.</dd></div>
+          <div><dt>EPUB</dt><dd>Give a long document to a reader who wants to adjust the text size in an ebook app.</dd></div>
+          <div><dt>TextBundle</dt><dd>Pass an editor the Markdown and bundled image assets together when their app supports TextBundle.</dd></div>
+          <div><dt>Plain Text</dt><dd>Produce a readable text rendition with checklist states, nested bullets and table values for tools that accept plain text.</dd></div>
+        </dl>
+        <p class="chapter-action"><a class="secondary" href="features.html#sharing">Export behavior and format details</a></p>
+      </div>
+    </section>
+
+    <section id="applications" class="chapter feature-cream" aria-labelledby="applications-title">
+      <div class="container shell">
+        <div class="chapter-heading"><h2 id="applications-title">One notebook. Many ways to work.</h2></div>
+        <div class="application-list">
+          <article><h3>Research and knowledge management</h3><p>Build a collection of reading notes, interviews, and observations. Link claims to their sources, add review tags across folders, and keep authorship or status in the note’s properties.</p><p class="application-sample"><code>[[Interview synthesis|Supporting interviews]]</code></p></article>
+          <article><h3>Project documentation and planning</h3><p>Keep requirements, plans, meeting notes, and decision records together. Track follow-ups across the collection and return from a task to the decision that prompted it.</p><p class="application-sample"><code>- [ ] Review acceptance criteria @2026-12-11</code></p></article>
+          <article><h3>Technical documentation</h3><p>Write specifications and implementation notes with tables, highlighted code, and structured metadata alongside the project source. Write equations as TeX in the file and typeset them in supported rendered exports.</p><p class="application-sample"><code>status: ready for technical review</code></p></article>
+          <article><h3>Professional writing and publishing</h3><p>Draft an article or report in a narrower editor, open your sources in separate windows, and export the current draft for review, printing, or distribution.</p><p class="application-sample">Draft in Markdown · Review in Word · Distribute as PDF</p></article>
+          <article><h3>Personal knowledge and organization</h3><p>Keep a portable collection of notes, plans, references, and personal writing. Use folders for long-term structure, tags for recurring subjects, and dates to find the notes that matter on a given day.</p><p class="application-sample"><code>Reading/</code> · <code>Plans/</code> · <code>#follow-up</code></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section feature-white">
+      <div class="container shell">
+        <h2>See how it all works together</h2>
+        <ol class="row g-4 steps">
+          <li class="col-md-4"><h3>Open the files you already have</h3><p>Open an existing folder of Markdown documents, or create an empty folder for a new notebook. Your directory structure becomes the app’s navigation.</p></li>
+          <li class="col-md-4"><h3>Develop and connect your work</h3><p>Write and revise documents in the hybrid editor. Organize related material, add links and metadata, and capture tasks and dates directly in your notes.</p></li>
+          <li class="col-md-4"><h3>Explore your notebook in new ways</h3><p>Find information through search and tags, review outstanding tasks across documents, and browse dated information through Calendar and Agenda. Open a result to return to the original material.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section id="try" class="section feature-blue">
+      <div class="container shell">
+        <div class="offer">
+          <h2>MarkdownBound for Mac is coming soon</h2>
+          <p>Write, organize, and plan in the Markdown files you already keep on your Mac.</p>
+          <a class="button" href="get-the-app.html">See release status</a>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="section feature-cream">
+      <div class="container shell">
+        <div class="row g-4">
+          <div class="col-md-4"><h2>Common questions</h2></div>
+          <div class="col-md-8 questions">
+            <details><summary>Can I use the Markdown files I already have?</summary><p>Yes. Open their folder directly in MarkdownBound. Open the folder in place and keep working with the same files.</p></details>
+            <details><summary>Where do my notes live?</summary><p>They stay as <code>.md</code> files in the folder you choose. You can still open, move, and back them up with your usual tools.</p></details>
+            <details><summary>What’s the difference between Tasks, Agenda, and Calendar?</summary><p>Tasks gathers open Markdown checkboxes across the notebook and groups them into Overdue, Today, Upcoming, and Undated. Agenda gathers dated events. Calendar lets you pick a day and see the notes with tasks or events on that date.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer feature-white">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

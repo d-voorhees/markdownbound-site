@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Saving, conflicts and recovery | MarkdownBound Documentation</title>
+  <link rel="stylesheet" href="../bootstrap-grid.min.css">
+  <link rel="stylesheet" href="../styles.css?v=22">
+  <script src="../site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="../">Home</a>
+          <a href="../features.html">Features</a>
+          <a href="./" aria-current="true">Documentation</a>
+          <a href="../#faq">FAQ</a>
+          <a href="../get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <div class="container shell docs-layout">
+    <aside class="docs-sidebar" id="topics" tabindex="-1">
+      <nav aria-label="Documentation topics">
+        <a href="./">Documentation home</a>
+        <p>Start here</p>
+        <ul>
+          <li><a href="getting-started.html">Getting started</a></li>
+        </ul>
+        <p>Use MarkdownBound</p>
+        <ul>
+          <li><a href="writing.html">Writing and editing</a></li>
+          <li><a href="notebooks.html">Notebooks and file management</a></li>
+          <li><a href="metadata.html">Links, tags and metadata</a></li>
+          <li><a href="search.html">Search and information retrieval</a></li>
+          <li><a href="planning.html">Tasks, dates and planning</a></li>
+          <li><a href="workspace.html">Workspace and customization</a></li>
+          <li><a href="export.html">Export and publishing</a></li>
+        </ul>
+        <p>Files and reference</p>
+        <ul>
+          <li><a href="storage.html">Files, storage and interoperability</a></li>
+          <li><a href="saving.html" aria-current="page">Saving, conflicts and recovery</a></li>
+          <li><a href="reference.html">Reference</a></li>
+          <li><a href="troubleshooting.html">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main id="main" class="doc-content">
+      <a class="docs-topics-link" href="#topics">Documentation topics</a>
+      <h1>Saving, conflicts and recovery</h1>
+      <nav class="doc-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#save-a-document">Save a document</a></li>
+          <li><a href="#external-changes-and-refresh">External changes and refresh</a></li>
+          <li><a href="#resolve-conflicting-edits">Resolve conflicting edits</a></li>
+          <li><a href="#locate-and-use-recovery-records">Locate and use recovery records</a></li>
+          <li><a href="#read-only-documents-and-save-failures">Read-only documents and save failures</a></li>
+        </ul>
+      </nav>
+<h2 id="save-a-document">Save a document</h2>
+<p>MarkdownBound schedules autosave after about 900 ms of idle time for an editable draft. Use <strong>File → Save</strong> (⌘S) to save immediately. The toolbar reports save status or errors. Normal edits preserve a UTF-8 BOM and use the note’s existing CRLF style when present.</p>
+<p>Saving requires write access and support for the app’s clone and atomic swap operations. Some volumes or permission settings allow browsing without saving. If saving fails, preserve the draft before closing, changing permissions or moving files.</p>
+<h2 id="external-changes-and-refresh">External changes and refresh</h2>
+<p>The active notebook is checked for external changes periodically, on a roughly ten-second timer while the window is visible and able to refresh. Press ⌘R in the notebook window to refresh on demand. Clean open notes can reload from disk. Saves check the file revision again to detect stale edits. When a dirty draft conflicts with newer disk content, the draft stays open and autosave pauses.</p>
+<h2 id="resolve-conflicting-edits">Resolve conflicting edits</h2>
+<ol>
+<li>Copy the current editor text somewhere safe if you need a manual merge, especially if the file was moved or removed.</li>
+<li>Inspect the disk version with another editor or Finder. Press ⌘S when ready to resolve the conflict. If the app prompts to replace the disk version, confirm only after reviewing which text to retain. The prior disk version is kept in Save Recovery when you confirm replacement.</li>
+<li>To take the disk version instead, use <strong>Reload disk</strong> when shown. Confirming discards the current unsaved editor changes. Copy any draft text you want to keep before making that choice.</li>
+</ol>
+<p>A move or deletion can prevent the original path from reopening. Keep the draft text and restore the missing file or copy the draft to another note.</p>
+<h2 id="locate-and-use-recovery-records">Locate and use recovery records</h2>
+<p>Choose <strong>File → Show Save Recovery Files</strong>. Records live in the app’s private <code>save-recovery</code> directory outside the notebook. They can include drafts, interrupted writes and disk versions retained after conflict replacement. Checkpoints for drafts can be cleared after a normal save or discard.</p>
+<ol>
+<li>Open the relevant JSON record in a text editor and check its <code>path</code> and <code>revision</code>.</li>
+<li>Compare <code>original</code> and <code>proposed</code> with the file currently on disk. These fields hold JSON strings, so decode escapes for line breaks, quotes and other characters before restoring the text.</li>
+<li>Copy the version you need into a separate Markdown file. Verify it and merge it into the original as appropriate.</li>
+</ol>
+<h2 id="read-only-documents-and-save-failures">Read-only documents and save failures</h2>
+<p>A note can be read-only because of permissions, file contents or the editing owner in another window. Check <a href="workspace.html#independent-document-windows">independent window ownership</a> and the notebook permissions before retrying. If the volume cannot save, use a writable local copy. In a read-only notebook, a task can change for the current session without a file save.</p>
+    </main>
+  </div>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>

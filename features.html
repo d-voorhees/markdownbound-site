@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how MarkdownBound edits Markdown, organizes folders, indexes dates and tasks, and exports notes.">
+  <meta name="theme-color" content="#f7f7f3">
+  <title>Features | MarkdownBound</title>
+  <link rel="stylesheet" href="bootstrap-grid.min.css">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script src="features.js?v=4" defer></script>
+  <script src="site.js?v=7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top feature-white">
+    <div class="container shell nav">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="./">Home</a><a href="features.html" aria-current="page">Features</a><a href="docs/">Documentation</a><a href="./#faq">FAQ</a></nav>
+      <a class="button small desktop-cta" href="get-the-app.html">Get the app</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
+      <div class="container shell">
+        <div class="mobile-menu-header">
+          <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
+        </div>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="./">Home</a>
+          <a href="features.html">Features</a>
+          <a href="docs/">Documentation</a>
+          <a href="./#faq">FAQ</a>
+          <a href="get-the-app.html">Get the app</a>
+        </nav>
+      </div>
+    </dialog>
+  </header>
+  <main id="main" class="product-features">
+    <div class="container shell feature-title"><h1>MarkdownBound features</h1></div>
+    <div class="feature-jump"><nav id="features" class="container shell" aria-label="On this page">
+      <a href="#writing">Writing</a><a href="#folders">Notebooks</a><a href="#references">Connected Knowledge</a><a href="#dates">Planning</a><a href="#workspace">Workspace</a><a href="#sharing">Export</a><a href="#files">Your Files</a>
+    </nav></div>
+
+    <section id="writing" class="container shell feature-section">
+      <h2>Writing and editing</h2>
+      <div class="feature-split">
+        <div>
+          <h3>A different way to edit Markdown</h3>
+          <p>Live Preview formats Markdown in the editor. Move the cursor onto a heading or an emphasized phrase to edit its syntax while the surrounding text stays formatted. Tables and fenced code can reveal their source as a block.</p>
+          <p>Switch to Markdown View when you want the complete source, including frontmatter and delimiters. Both views share the same text and undo history.</p>
+          <p><a href="docs/writing.html#editing-views">Using Live Preview and Markdown View</a></p>
+        </div>
+        <figure class="line-example">
+              <div class="figure-bar">Reveal Markdown in Live Preview</div>
+              <div class="sample-lines" role="group" aria-label="Select a line to reveal its Markdown">
+                <button type="button" class="sample-line sample-heading" data-markdown-line aria-pressed="false"><span>Catalogue production</span><code hidden># Catalogue production</code></button>
+                <button type="button" class="sample-line" data-markdown-line aria-pressed="false"><span>Open with the <strong>pressroom photograph</strong> from 1984.</span><code hidden>Open with the **pressroom photograph** from 1984.</code></button>
+                <button type="button" class="sample-line" data-markdown-line aria-pressed="false"><span>Set the series title <em>After Hours</em> in italics.</span><code hidden>Set the series title *After Hours* in italics.</code></button>
+                <button type="button" class="sample-line" data-markdown-line aria-pressed="false"><span>See <u>Loan notes</u> for the lender’s credit line.</span><code hidden>See [[Loan records|Loan notes]] for the lender’s credit line.</code></button>
+                <button type="button" class="sample-line" data-markdown-line aria-pressed="false"><span>☐ Verify the lender’s credit</span><code hidden>- [ ] Verify the lender’s credit</code></button>
+              </div>
+              <figcaption>Select a line to reveal its Markdown. Selecting another line returns the previous line to its formatted state.</figcaption>
+            </figure>
+      </div>
+      <div id="formatting" class="feature-subsection">
+        <h3>From simple notes to complex documents</h3>
+        <p>Use headings, lists, tables, code blocks, links, images and checkboxes in the same note. Imported images go into a configurable attachment folder and are referenced by relative path. Paste formatted text to convert it to Markdown, or switch to plain-text paste.</p>
+      </div>
+      <div id="calculations" class="feature-subsection feature-split">
+        <div>
+          <h3>Write documents that do the math</h3>
+          <p>Put quantities, rates and percentages in the note that explains them. Define named values such as <code>copies</code> and <code>unit_cost</code>, then use them in an estimate. The editor suggests a result you can insert with Return.</p>
+          <p>Accepted results become ordinary text. If an assumption changes, run the calculation again to update the result.</p>
+          <p><a href="docs/writing.html#calculations">Calculation syntax and examples</a></p>
+        </div>
+        <figure class="feature-example" data-example="calculator">
+            <div class="figure-bar">Inline calculation and result</div>
+            <div class="example-body"><label>Named value <code>copies =</code> <input data-copies type="number" min="0" value="250" inputmode="numeric"></label>
+              <pre><code>unit_cost = 3.20
+reserve = 10%</code></pre>
+              <label class="example-field">Expression<input data-expression value="copies * unit_cost * (1 + reserve) = " readonly></label>
+              <output data-result aria-live="polite">Suggested result 880</output>
+              <button type="button" data-insert>Insert result</button></div>
+            <figcaption>Change the quantity to update the suggestion. Insert the result, then change the quantity again. The inserted number stays in the expression until you accept a new result.</figcaption>
+          </figure>
+      </div>
+      <p id="statistics">Document statistics include word and character counts and estimated reading time. Find and Replace supports case-sensitive, whole-word and regular-expression matching within a note.</p>
+    </section>
+
+    <section id="folders" class="container shell feature-section">
+      <h2>Notebooks and document organization</h2>
+      <div class="feature-split">
+        <div>
+          <h3>Your folders are your notebooks</h3>
+          <p>Open an existing directory and its Markdown files are ready to browse. The sidebar shows the folder hierarchy, the document list shows notes in the selected folder, and the editor opens the selected file directly.</p>
+          <p>Sort notes by name, creation date or modification date, and pin frequently used notes above the sort order. Show previews, file dates and folder counts when you want more context.</p>
+        </div>
+        <figure class="app-figure"><img src="images/editor.webp" width="1200" height="800" loading="lazy" alt="MarkdownBound with a notebook folder tree, document list, and formatted Markdown editor."></figure>
+      </div>
+      <div id="notebooks" class="feature-subsection">
+        <h3>One application, multiple independent notebooks</h3>
+        <p>Keep separate roots for projects or areas of work and switch between them in the sidebar. Search, tags and planning views follow the active notebook.</p>
+        <p><a href="docs/notebooks.html">Opening and organizing notebooks</a></p>
+      </div>
+    </section>
+
+    <section id="references" class="container shell feature-section">
+      <h2>Connected knowledge</h2>
+      <div class="feature-columns">
+        <div id="wikilinks"><h3>Wikilinks and tags</h3>
+          <p>Link related notes with a wikilink such as <code>[[Meeting notes|Decisions]]</code>. Qualify the target with its folder path when names overlap. Tags collect related notes across folders, whether they appear inline or in YAML.</p>
+        </div>
+        <div id="properties"><h3>Structured information with YAML properties</h3>
+          <p>Use the Properties panel to edit tags and custom fields alongside the note. The values stay in its YAML frontmatter, where other editors and tools can read them.</p>
+          <p><a href="docs/metadata.html">Wikilinks, tags and properties</a></p>
+        </div>
+      </div>
+      <div id="search" class="feature-subsection">
+        <h3>Find the information you remember</h3>
+        <p>Search filenames, paths and note contents across the notebook. Matching excerpts help distinguish similar results. Open a content match to go directly to the first matching passage.</p>
+        <p><a href="docs/search.html">Search scope and matching options</a></p>
+      </div>
+    </section>
+
+    <section id="dates" class="container shell feature-section">
+      <h2>Tasks, dates and planning</h2>
+      <h3>Your notes are also your plans</h3>
+      <p>Keep deadlines and events in the notes where they originate. A date on a checkbox gives it a due date. A date in prose creates an event. Each planning view brings entries together across the active notebook and takes you back to the originating line.</p>
+      <dl class="planning-views">
+        <div><dt>Tasks</dt><dd>See outstanding work with or without due dates. Completing a task in an editable note checks it off in the source.</dd></div>
+        <div><dt>Calendar</dt><dd>Select a day to see related notes, including dated tasks that have been completed.</dd></div>
+        <div><dt>Agenda</dt><dd>Review events from dated prose in chronological order.</dd></div>
+      </dl>
+      <div id="source-navigation"><figure class="feature-example" data-example="planning">
+            <div class="figure-bar">Tasks, Calendar, and Agenda</div>
+            <div class="example-body"><div class="feature-choices" role="group" aria-label="Planning view"><button type="button" data-choice="tasks" aria-pressed="true">Tasks</button> <button type="button" data-choice="calendar" aria-pressed="false">Calendar</button> <button type="button" data-choice="agenda" aria-pressed="false">Agenda</button></div>
+              <div data-view="tasks"><ul class="result-list">
+                <li><strong>Today</strong> <button type="button" data-note-target="meeting">Confirm the photo credits</button></li>
+                <li><strong>Upcoming</strong> <button type="button" data-note-target="brief">Revise the opening section</button></li>
+                <li><strong>Undated</strong> <button type="button" data-note-target="release">Check the PDF links</button></li>
+              </ul><button type="button" data-complete >Complete “Confirm the photo credits”</button></div>
+              <div data-view="calendar" hidden><div class="mini-calendar" data-calendar></div><div data-day-results></div></div>
+              <div data-view="agenda" hidden><p><button type="button" data-note-target="review">12 Dec · Editorial review</button></p></div>
+              
+              <div class="source-passage" data-passage aria-live="polite"><strong>Research/meeting-notes.md</strong><p>We agreed to confirm the photo credits with the lenders.</p><pre><mark>- [ ] Confirm the photo credits @2026-12-09</mark></pre></div></div>
+            <figcaption>Browser example set to 9 December 2026. Select a result to open its source line.</figcaption>
+          </figure></div>
+      <div id="natural-dates" class="feature-subsection feature-split">
+        <div>
+          <h3>Plan in natural language</h3>
+          <p>Type <code>@tomorrow</code>, <code>@next week</code> or <code>@in 3 days</code>. Accept a suggestion to replace the phrase with a fixed date such as <code>@2026-12-12</code>. The date remains in the Markdown file when you reopen it or use another editor.</p>
+          <p><a href="docs/planning.html">Tasks, Calendar, Agenda and date entry</a></p>
+        </div>
+        <figure class="feature-example" data-example="date">
+            <div class="figure-bar">Date suggestions · 9 December 2026</div>
+            <div class="example-body"><label class="example-field">Date expression<input data-date value="@in 3 days" spellcheck="false"></label>
+              <div data-suggestions aria-label="Date suggestions"></div><output data-date-output aria-live="polite"></output></div>
+            <figcaption>Try @fr, @next week, or @in 3 days. Accept the suggestion to insert a fixed date. The example uses 9 December 2026 as its starting date.</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section id="workspace" class="container shell feature-section">
+      <h2>Your working environment</h2>
+      <div class="feature-columns">
+        <div id="controls">
+          <h3>A writing environment that adapts to your work</h3>
+          <p>Set the editor’s typeface, size, line spacing, margins and width. Resize or hide navigation panes, switch to an editor-only layout, or use Focus Mode. Line numbers and Markdown View give source editing a different setup, with native Mac shortcuts for frequently used controls.</p>
+        </div>
+        <div id="keep-on-top">
+          <h3>Keep your references within sight</h3>
+          <p>Open a note in an independent window. Turn on Keep on Top to leave it visible while working in the main notebook or another app.</p>
+          <p><a href="docs/workspace.html">Appearance, layouts and document windows</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sharing" class="container shell feature-section">
+      <h2>From Markdown to finished documents</h2>
+      <p>Write in Markdown and choose an export format for the way the finished document will be read or edited.</p>
+      <dl class="format-list">
+        <div><dt>HTML</dt><dd>A standalone browser document that can embed local images.</dd></div>
+        <div><dt>PDF</dt><dd>Fixed pages for review or print, with configurable paper size, margins, typeface and text size.</dd></div>
+        <div><dt>Word</dt><dd>An editable <code>.docx</code> for collaboration. Images are omitted and reported.</dd></div>
+        <div><dt>EPUB</dt><dd>Reflowable text and images for ebook readers.</dd></div>
+        <div><dt>TextBundle</dt><dd>Editable Markdown and its bundled image assets.</dd></div>
+        <div><dt>Plain Text</dt><dd>A <code>.txt</code> file with readable lists, table values and checklist status.</dd></div>
+      </dl>
+      <p><a href="docs/export.html">Export instructions and format comparison</a></p>
+    </section>
+
+    <section id="files" class="container shell feature-section">
+      <h2>File ownership and interoperability</h2>
+      <h3 id="portable-files">Your documents belong to you</h3>
+      <p>Work offline with Markdown files you can open in other editors. Keep the notebook in an existing Git repository or include it in the backups you already run. The files and their relative attachments remain readable outside MarkdownBound.</p>
+      <h3 id="conflicts">Thoughtful safeguards for your work</h3>
+      <p>Autosave writes changes as you work. MarkdownBound detects external edits and pauses autosave when a newer disk version conflicts with your draft. You can review the situation before saving or reloading, and recovery records can help when a write is interrupted.</p>
+      <p><a href="docs/storage.html">Files and storage</a> · <a href="docs/saving.html">Saving, conflicts and recovery</a></p>
+    </section>
+
+    <section class="container shell feature-section feature-cta">
+      <h2>Get MarkdownBound</h2>
+      <a class="button" href="get-the-app.html">Get the app</a>
+    </section>
+  </main>
+  <footer class="footer feature-cream">
+    <div class="container shell">
+      <div class="row g-4">
+        <div class="col-md-6"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+      </div>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="contact-title">Contact</h2><p>A public contact address is pending.</p></dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="privacy-title">Privacy</h2><p>The preview uses included sample text. Your notebook files stay in the folder you choose on your Mac.</p></dialog>
+  <dialog id="terms" aria-labelledby="terms-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2 id="terms-title">Terms</h2><p>Release and purchase details are coming soon.</p></dialog>
+</body>
+</html>
