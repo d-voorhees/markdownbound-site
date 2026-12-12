@@ -9,15 +9,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Cloudways API Git Pull
-        uses: roelmagdaleno/cloudways-api-git-pull-action@stable
-        with:
-          email: ${{ secrets.CLOUDWAYS_EMAIL }}
-          api-key: ${{ secrets.CLOUDWAYS_API_KEY }}
-          server-id: ${{ secrets.CLOUDWAYS_SERVER_ID }}
-          app-id: ${{ secrets.CLOUDWAYS_APP_ID }}
-          branch-name: main
+      - name: Trigger Cloudways Git Pull
+        run: |
+          curl -f -X POST "https://cloudways.com" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDWAYS_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "server_id": "${{ secrets.CLOUDWAYS_SERVER_ID }}",
+              "app_id": "${{ secrets.CLOUDWAYS_APP_ID }}",
+              "branch_name": "main"
+            }'
 
