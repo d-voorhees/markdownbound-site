@@ -69,41 +69,12 @@
 		})).filter(({ date }) => validDate(date));
 	}
 	// website/features.js
-	var day = new Date(2026, 11, 9);
-	var notes = {
-		meeting: {
-			path: "Research/meeting-notes.md",
-			context: "We agreed to confirm the photo credits with the lenders.",
-			line: "- [ ] Confirm the photo credits @2026-12-09",
-			date: 9,
-			title: "Confirm the photo credits"
-		},
-		brief: {
-			path: "Planning/project-brief.md",
-			context: "The exhibition follows the workers who kept the city’s printing presses running after dark.",
-			line: "- [ ] Revise the opening section @2026-12-11",
-			date: 11,
-			title: "Revise the opening section"
-		},
-		release: {
-			path: "Release/release-checklist.md",
-			context: "Review the exported catalogue alongside the original Markdown before sharing it.",
-			line: "- [ ] Check the PDF links",
-			title: "Check the PDF links"
-		},
-		review: {
-			path: "Release/editorial-review.md",
-			context: "Check the caption credits against the signed loan records.",
-			line: "Editorial review @2026-12-12",
-			date: 12,
-			title: "Editorial review"
-		}
-	};
-	function element(tag, value) {
-		const node = document.createElement(tag);
-		node.textContent = value;
-		return node;
-	}
+	const { discovery } = workspace.folders.Meetings;
+	const { week, followups, milestones } = workspace.folders.Planning;
+	const sampleDate = discovery.date;
+	const day = calendarDate(...sampleDate.split("-").map(Number));
+	const notes = { discovery, week, followups, milestones };
+	const dateFor = (note) => note.date || note.event?.split("@").at(-1);
 	function button(label) {
 		const node = element("button", label);
 		node.type = "button";
@@ -118,9 +89,13 @@
 		const note = notes[key];
 		const passage = example.querySelector("[data-passage]");
 		const source = document.createElement("pre");
-		source.append(element("mark", note.line));
+		const line = note.event || homeTaskLine(note);
+		const passageLine = key === "discovery" && completed
+			? line.replace("- [ ]", "- [x]")
+			: line;
+		source.append(element("mark", passageLine));
 		passage.hidden = false;
-		passage.replaceChildren(element("strong", note.path), element("p", note.context), source);
+		passage.replaceChildren(element("strong", note.path), element("p", homePreview(note.paragraphs[0])), source);
 	}
 	var planning = document.querySelector("[data-example=\"planning\"]");
 	planning.addEventListener("click", (event) => {
@@ -132,30 +107,6 @@
 		}
 		const target = event.target.closest("[data-note-target]");
 		if (target) showNote(planning, target.dataset.noteTarget);
-	});
-	var estimate = document.querySelector("[data-example=\"calculator\"]");
-	var copies = estimate.querySelector("[data-copies]");
-	var expression = estimate.querySelector("[data-expression]");
-	var formula = expression.value;
-	var total = estimate.querySelector("[data-result]");
-	var insert = estimate.querySelector("[data-insert]");
-	var numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
-	var insertedValue;
-	function calculate(accept = false) {
-		const amount = copies.valueAsNumber * 3.2 * 1.1;
-		const valid = copies.checkValidity() && Number.isFinite(amount);
-		const value = valid ? numberFormat.format(amount) : "";
-		if (accept && valid) {
-			insertedValue = value;
-			expression.value = formula + value;
-		}
-		total.textContent = valid ? (insertedValue === value ? "Inserted " : "Suggested result ") + value : "Enter a nonnegative whole number.";
-		insert.disabled = !valid || insertedValue === value;
-	}
-	copies.addEventListener("input", () => calculate());
-	insert.addEventListener("click", () => calculate(true));
-	expression.addEventListener("keydown", (event) => {
-		if (event.key === "Enter") calculate(true);
 	});
 	var dateExample = document.querySelector("[data-example=\"date\"]");
 	var dateInput = dateExample.querySelector("[data-date]");
@@ -190,7 +141,7 @@
 	});
 	var calendar = planning.querySelector("[data-calendar]");
 	var dayResults = planning.querySelector("[data-day-results]");
-	var dated = Object.entries(notes).filter(([, note]) => note.date);
+	var dated = Object.entries(notes).filter(([, note]) => dateFor(note));
 	for (const label of [
 		"Mon",
 		"Tue",
@@ -202,30 +153,44 @@
 		""
 	]) calendar.append(element("span", label));
 	for (let date = 1; date <= 31; date++) {
-		const matches = dated.filter(([, note]) => note.date === date);
+		const matches = dated.filter(([, note]) => Number(dateFor(note).slice(-2)) === date);
 		if (matches.length === 0) {
 			calendar.append(element("span", date));
 			continue;
 		}
 		const pick = button(date);
-		pick.setAttribute("aria-label", date + " December 2026, " + matches.length + " result");
+		pick.setAttribute("aria-label", date + " December 2026, " + matches.length + (matches.length === 1 ? " result" : " results"));
 		pick.setAttribute("aria-pressed", "false");
 		pick.addEventListener("click", () => {
 			for (const other of calendar.querySelectorAll("button")) other.setAttribute("aria-pressed", String(pick === other));
-			dayResults.replaceChildren(element("p", date + " December 2026"), ...matches.map(([key, note]) => resultButton(key, note.title + " · " + note.path)));
+			dayResults.replaceChildren(element("p", date + " December 2026"), ...matches.map(([key, note]) => resultButton(key, (note.task || note.event.split(" @")[0]) + " · " + note.path)));
 		});
 		calendar.append(pick);
 	}
 	calendar.querySelector("button").click();
-	var complete = planning.querySelector("[data-complete]");
-	var meeting = planning.querySelector("[data-view=\"tasks\"] [data-note-target=\"meeting\"]").closest("li");
+	const tasks = planning.querySelector("[data-planning-tasks]");
+	for (const [key, note] of Object.entries(notes)) {
+		if (!note.task) continue;
+		const group = note.date === sampleDate ? "Today" : note.date ? "Upcoming" : "Undated";
+		const item = document.createElement("li");
+		item.append(element("strong", group), " ", resultButton(key, note.task));
+		tasks.append(item);
+	}
+	const eventLabel = milestones.event.split(" @")[0];
+	planning.querySelector("[data-planning-agenda]").append(resultButton("milestones", "12 Dec · " + eventLabel));
+	const complete = planning.querySelector("[data-complete]");
+	const discoveryTask = tasks.querySelector('[data-note-target="discovery"]').closest("li");
+	let completed = false;
+	const updateTaskButton = () => {
+		complete.textContent = (completed ? "Reopen" : "Complete") + " “" + discovery.task + "”";
+	};
 	complete.addEventListener("click", () => {
-		const checked = !meeting.hidden;
-		complete.textContent = (checked ? "Reopen" : "Complete") + " “Confirm the photo credits”";
-		meeting.hidden = checked;
-		notes.meeting.line = "- [" + (checked ? "x" : " ") + "] Confirm the photo credits @2026-12-09";
-		showNote(planning, "meeting");
+		completed = !completed;
+		discoveryTask.hidden = completed;
+		updateTaskButton();
+		showNote(planning, "discovery");
 	});
-	calculate();
+	updateTaskButton();
+	showNote(planning, "discovery");
 	updateSuggestions();
 })();

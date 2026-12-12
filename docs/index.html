@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f3">
+  <meta name="description" content="Search the MarkdownBound documentation for editing, notebook management, planning, exports, and troubleshooting.">
   <title>Documentation | MarkdownBound</title>
   <link rel="stylesheet" href="../bootstrap-grid.min.css">
   <link rel="stylesheet" href="../styles.css?v=22">
@@ -14,8 +15,8 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top feature-white">
     <div class="container shell nav">
-      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
-      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../features.html">Features</a><a href="index.html" aria-current="true">Documentation</a><a href="../index.html#faq">FAQ</a></nav>
       <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
         <span aria-hidden="true"></span>
@@ -24,14 +25,14 @@
     <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
       <div class="container shell">
         <div class="mobile-menu-header">
-          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
           <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
         </div>
         <nav class="mobile-menu-links" aria-label="Mobile navigation">
-          <a href="../">Home</a>
+          <a href="../index.html">Home</a>
           <a href="../features.html">Features</a>
-          <a href="./" aria-current="true">Documentation</a>
-          <a href="../#faq">FAQ</a>
+          <a href="index.html" aria-current="true">Documentation</a>
+          <a href="../index.html#faq">FAQ</a>
           <a href="../get-the-app.html">Get the app</a>
         </nav>
       </div>
@@ -40,7 +41,7 @@
   <div class="container shell docs-layout">
     <aside class="docs-sidebar" id="topics" tabindex="-1">
       <nav aria-label="Documentation topics">
-        <a href="./" aria-current="page">Documentation home</a>
+        <a href="index.html" aria-current="page">Documentation home</a>
         <p>Start here</p>
         <ul>
           <li><a href="getting-started.html">Getting started</a></li>
@@ -55,11 +56,11 @@
           <li><a href="workspace.html">Workspace and customization</a></li>
           <li><a href="export.html">Export and publishing</a></li>
         </ul>
-        <p>Files and reference</p>
+        <p>Files and support</p>
         <ul>
           <li><a href="storage.html">Files, storage and interoperability</a></li>
           <li><a href="saving.html">Saving, conflicts and recovery</a></li>
-          <li><a href="reference.html">Reference</a></li>
+          <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
           <li><a href="troubleshooting.html">Troubleshooting</a></li>
         </ul>
       </nav>
@@ -67,7 +68,7 @@
     <main id="main" class="doc-content">
       <a class="docs-topics-link" href="#topics">Documentation topics</a>
       <h1>Documentation</h1>
-      <p>Learn how to open a notebook, edit Markdown, organize notes and export your work.</p>
+      <p>Search the documentation or browse by topic.</p>
       <form id="docs-search" class="docs-search" role="search" hidden>
         <label for="docs-query">Search documentation</label>
         <div><input id="docs-query" type="search" required><button type="submit" class="button small">Search</button></div>
@@ -75,18 +76,34 @@
       <p id="docs-search-status" role="status"></p>
       <ul id="docs-search-results"></ul>
       <h2 id="browse-topics">Browse topics</h2>
+      <h3>Getting started</h3>
       <ul class="docs-overview">
         <li><a href="getting-started.html">Getting started</a></li>
+      </ul>
+      <h3>Working with documents</h3>
+      <ul class="docs-overview">
         <li><a href="writing.html">Writing and editing</a></li>
         <li><a href="notebooks.html">Notebooks and file management</a></li>
+        <li><a href="workspace.html">Workspace and customization</a></li>
+      </ul>
+      <h3>Finding and connecting information</h3>
+      <ul class="docs-overview">
         <li><a href="metadata.html">Links, tags and metadata</a></li>
         <li><a href="search.html">Search and information retrieval</a></li>
+      </ul>
+      <h3>Planning</h3>
+      <ul class="docs-overview">
         <li><a href="planning.html">Tasks, dates and planning</a></li>
-        <li><a href="workspace.html">Workspace and customization</a></li>
+      </ul>
+      <h3>Sharing and maintaining files</h3>
+      <ul class="docs-overview">
         <li><a href="export.html">Export and publishing</a></li>
         <li><a href="storage.html">Files, storage and interoperability</a></li>
         <li><a href="saving.html">Saving, conflicts and recovery</a></li>
-        <li><a href="reference.html">Reference</a></li>
+      </ul>
+      <h3>Shortcuts and support</h3>
+      <ul class="docs-overview">
+        <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
       </ul>
     </main>
@@ -94,7 +111,7 @@
   <footer class="footer feature-cream">
     <div class="container shell">
       <div class="row g-4">
-        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+        <div class="col-md-6"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>MarkdownBound</a></div>
       </div>
     </div>
   </footer>

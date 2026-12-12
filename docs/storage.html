@@ -13,8 +13,8 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top feature-white">
     <div class="container shell nav">
-      <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
-      <nav class="desktop-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../features.html">Features</a><a href="./" aria-current="true">Documentation</a><a href="../#faq">FAQ</a></nav>
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../features.html">Features</a><a href="index.html" aria-current="true">Documentation</a><a href="../index.html#faq">FAQ</a></nav>
       <a class="button small desktop-cta" href="../get-the-app.html">Get the app</a>
       <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-dialog="mobile-menu">
         <span aria-hidden="true"></span>
@@ -23,14 +23,14 @@
     <dialog id="mobile-menu" class="mobile-menu" aria-label="Site menu">
       <div class="container shell">
         <div class="mobile-menu-header">
-          <a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
+          <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>MarkdownBound</a>
           <form method="dialog"><button class="mobile-menu-close" type="submit" aria-label="Close menu" autofocus>×</button></form>
         </div>
         <nav class="mobile-menu-links" aria-label="Mobile navigation">
-          <a href="../">Home</a>
+          <a href="../index.html">Home</a>
           <a href="../features.html">Features</a>
-          <a href="./" aria-current="true">Documentation</a>
-          <a href="../#faq">FAQ</a>
+          <a href="index.html" aria-current="true">Documentation</a>
+          <a href="../index.html#faq">FAQ</a>
           <a href="../get-the-app.html">Get the app</a>
         </nav>
       </div>
@@ -39,7 +39,7 @@
   <div class="container shell docs-layout">
     <aside class="docs-sidebar" id="topics" tabindex="-1">
       <nav aria-label="Documentation topics">
-        <a href="./">Documentation home</a>
+        <a href="index.html">Documentation home</a>
         <p>Start here</p>
         <ul>
           <li><a href="getting-started.html">Getting started</a></li>
@@ -54,11 +54,11 @@
           <li><a href="workspace.html">Workspace and customization</a></li>
           <li><a href="export.html">Export and publishing</a></li>
         </ul>
-        <p>Files and reference</p>
+        <p>Files and support</p>
         <ul>
           <li><a href="storage.html" aria-current="page">Files, storage and interoperability</a></li>
           <li><a href="saving.html">Saving, conflicts and recovery</a></li>
-          <li><a href="reference.html">Reference</a></li>
+          <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
           <li><a href="troubleshooting.html">Troubleshooting</a></li>
         </ul>
       </nav>
@@ -103,12 +103,12 @@
 </tr>
 </tbody>
 </table>
-<p>Notebook-wide text search scans files separately from the planning and tag index, so a file can appear in search without contributing indexed entries. A file that exceeds the editor limit may match without opening in the editor.</p>
+<p>The index skips notes it cannot read within the per-note and notebook-wide limits. Notebook-wide text search scans files separately, so a file can appear in search without contributing indexed entries. A file that exceeds the editor limit may match without opening in the editor.</p>
 <h2 id="attachments-and-relative-paths">Attachments and relative paths</h2>
 <p>Imported PNG, JPEG, GIF and WebP files are copied into a configurable folder beside the note. A Markdown image path is relative to that note, for example <code>![Map](attachments/map.png)</code>. A relative path can refer to another folder within the notebook. Absolute paths, network URLs and symlink traversal are unavailable for notebook-local image reads.</p>
 <p>When moving one note, move the required assets with it or revise the references. When moving a whole notebook, keep its relative structure intact.</p>
 <h2 id="work-with-other-tools">Work with other tools</h2>
-<p>The editor, search and notebook views work offline. Your notes and assets are independent files, so you can edit them in other tools or keep them in a Git repository. Run Git and backups with your usual external tools. After an external change, use ⌘R if you need the notebook to refresh immediately. Review <a href="saving.html#resolve-conflicting-edits">conflicts</a> before saving an open draft over a disk change.</p>
+<p>The editor, search and notebook views work offline with locally accessible files. Your notes and assets are independent files, so you can edit them in other tools or keep them in a Git repository. Run Git and backups with your usual external tools. After an external change, use ⌘R if you need the notebook to refresh immediately. Review <a href="saving.html#resolve-conflicting-edits">conflicts</a> before saving an open draft over a disk change.</p>
 <p>Back up the whole notebook, including attachments, or copy it as a unit when archiving. Reopen the new folder in MarkdownBound. Preferences and recovery records live separately from the notebook.</p>
 <h2 id="preferences-and-workspace-data">Preferences and workspace data</h2>
 <p>Open notebook roots are recorded in <code>selected-roots.json</code> under <code>~/Library/Application Support/local.markdown-notebook</code>. Appearance, display and per-notebook preferences use the app’s local WebKit storage. This state is specific to the installed app and macOS user account. <strong>File → Show Save Recovery Files</strong> opens the separate recovery directory.</p>
@@ -117,7 +117,7 @@
   <footer class="footer feature-cream">
     <div class="container shell">
       <div class="row g-4">
-        <div class="col-md-6"><a class="brand" href="../"><span class="mark" aria-hidden="true"></span>MarkdownBound</a><nav aria-label="Footer navigation"><button class="text-button" data-dialog="contact">Contact</button><button class="text-button" data-dialog="privacy">Privacy</button><button class="text-button" data-dialog="terms">Terms</button></nav></div>
+        <div class="col-md-6"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>MarkdownBound</a></div>
       </div>
     </div>
   </footer>

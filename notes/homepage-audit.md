@@ -4,7 +4,7 @@ This document lives outside the hosted `build/` directory.
 
 ## Two-page structure
 
-The follow-up moved the eight detailed sections to [Features](build/features.html). The [homepage](build/index.html#features) now gives each capability area a short overview and a deep link. The existing homepage fragment IDs point to the corresponding summaries. The baseline comparison and word counts below describe the original expansion before the page split.
+The follow-up moved the eight detailed sections to [Features](../features.html). The [homepage](../index.html#features) now gives each capability area a short overview and a deep link. The existing homepage fragment IDs point to the corresponding summaries. The baseline comparison and word counts below describe the original expansion before the page split.
 
 ## Positioning and content architecture
 
@@ -20,42 +20,42 @@ Each numbered row counts as one capability group. The baseline column counts an 
 
 | # | Capability and evidence | Baseline | Homepage and treatment |
 | --- | --- | --- | --- |
-| 1 | Open a chosen existing directory for browsing and editing. Native picker and scoped directory in `notebook.rs`. | Yes | [Folders](build/features.html#folders) and getting started. |
-| 2 | Plain local Markdown usable from Finder, other editors, backup and external Git. `notebook.rs`, `main.rs`, ARCHITECTURE. | Yes | [Files](build/features.html#files) explains what travels with the files and what is app state. |
-| 3 | Multiple open roots, active notebook switching, Close Folder and restoration. `desktop/main.js`, `notebook.rs`. |  | [Folders](build/features.html#folders) explains independent scopes and persistence. |
-| 4 | Three-pane layout, branch navigation and parent folder navigation. `desktop/index.html`, `desktop/main.js`. |  | [Folders](build/features.html#folders) and editor screenshot. |
-| 5 | Count modes for direct and recursive notes. `renderTree`. |  | [Folders](build/features.html#folders). |
-| 6 | Filenames, snippets and optional dates. `renderList`, native preview extraction. |  | [Folders](build/features.html#folders) and editor screenshot. |
-| 7 | Name, modified and created sorts, both directions, and pins ahead of sorting. `sortedDocuments`. |  | [Folders](build/features.html#folders). |
-| 8 | Create notes with optional heading and tags, and create folders. `desktop/main.js`, `notebook.rs`. |  | [Folders](build/features.html#folders) context panel. |
-| 9 | Rename and duplicate notes, reveal items in Finder, send files and folders to Trash. `desktop/main.js`, native no-overwrite file operations. |  | [Folders](build/features.html#folders). |
-| 10 | Move or rename subfolders, drag notes and folders to destinations within a root. `moveItem`, `renderTree`. |  | [Folders](build/features.html#folders) distinguishes physical moves. |
-| 11 | Context actions by pointer or keyboard, focus restoration on dismissal. `openContext`, keyboard handler. |  | [Folders](build/features.html#folders) shortcode and actions. |
-| 12 | Command- and Shift-selection, stack with one active editor. `renderSelection`, browser tests. |  | [Folders](build/features.html#folders) reference workflow. |
-| 13 | Separate editable windows, Keep on Top and editing ownership with history handoff. `windowing.rs`, `reader.js`, `drafts.js`. | Yes | [Folders](build/features.html#folders), including separate-window coordination. |
-| 14 | Hybrid rendering with current-line syntax and multiline/block exceptions. `reader.js`, editor tests and EDITOR_EVALUATION. |  | [Writing](build/features.html#writing) interactive example and live screenshot. |
-| 15 | Whole-source mode without rewriting, shared draft and undo. `reader.js` source toggle and tests. | Yes | [Writing](build/features.html#writing). |
-| 16 | Prose syntax, lists, rules, blockquotes, links, code, tables, selections, rendered checkboxes and supported local images. Editor tests, `reader.js`, `desktop.vite.config.js`. |  | [Formatting](build/features.html#formatting) gives examples and documents math as an export feature. |
-| 17 | Image import with local relative references, supported types and retained asset on undo. `reader.js`, `notebook.rs`. |  | [Writing](build/features.html#writing) explains asset location and undo. |
-| 18 | Rich clipboard conversion, plain paste, and Finder basename paste. `editor-tools.js`, `reader.js`, `windowing.rs`. |  | [Writing](build/features.html#writing). |
-| 19 | Arithmetic suggestions, earlier named values and acceptance as plain source. `prototype/editor-tools.js` connected from desktop reader. |  | [Writing](build/features.html#writing) draft budget use case. |
-| 20 | Per-note find/replacement and case, whole-word and regex controls. `reader.js`. |  | [Search](build/features.html#references) and shortcuts. |
-| 21 | Word, character, paragraph and reading statistics plus file dates. `reader.js`, `indexer.js`. |  | [Writing](build/features.html#writing). |
-| 22 | System/light/dark, installed fonts, size, spacing, margins, maximum width and Settings. `preferences.js`, `main.js`, `index.html`. | Yes | [Writing](build/features.html#writing), with practical page widths. |
-| 23 | Pane resizing and visibility, focus, line numbers, persistent sidebar settings and reordering. `main.js`, `preferences.js`. |  | [Writing](build/features.html#writing) and controls. |
-| 24 | Fixed ISO date and relative entry suggestions, Insert Date and clickable dates. `date-entry.js`, `shared/date-words.js`, `reader.js`. | Yes | [Dates](build/features.html#dates) with sample markup. |
-| 25 | Notebook calendar with date dots, month/year jumping, Today, matching notes and paths. `calendar.js`, `main.js`, indexer tests. | Yes | [Dates](build/features.html#dates), actual calendar capture. |
-| 26 | Dated events in Agenda, order and file-line navigation. `renderSchedule`, `indexer.js`. | Yes | [Dates](build/features.html#dates). |
-| 27 | Global open-checkbox groups, jump to source, editable completion and undo. `renderSchedule`, `toggleTask`, `reader.js`. | Yes | [Dates](build/features.html#dates) plus task demo. Read-only session overrides are explained in the Tasks discussion. |
-| 28 | Wikilink title/filename/path resolution, display labels and manual maintenance on moves and renames. `resolveWiki`, rename handler, README. | Yes | [Links](build/features.html#references), with an example and the rename boundary. |
-| 29 | Body and YAML tags, sidebar filter, tagging on creation and previewed multi-note tag editing. `indexer.js`, `main.js`. | Yes | [Links](build/features.html#references) and note creation. |
-| 30 | Resizable YAML Properties, structured values, insert/remove rows and guarded edits. `properties.js`, `reader.js`. |  | [Links](build/features.html#references). |
-| 31 | Notebook search by path and content, whole-word mode, snippets and source location. `notebook.rs`, `main.js`. | Yes | [Search](build/features.html#references) explains the two search scopes. |
-| 32 | Autosave/manual save, supported source representation and atomic swap. `drafts.js`, `notebook/save.rs`. |  | [Files](build/features.html#files) and technical disclosure. |
-| 33 | External polling and manual refresh, disk conflicts, retained drafts, recovery records. `drafts.js`, `main.js`, `notebook/save.rs`. |  | [Files](build/features.html#files) and keyboard controls. |
-| 34 | Scoped access, offline bundle, in-memory derived index, index and reader limits. ARCHITECTURE, `notebook.rs`, `tauri.conf.json`. |  | [Files](build/features.html#files). |
-| 35 | HTML, PDF with layout controls, Word, EPUB, TextBundle and Plain Text. Export menu, `desktop/export/`, `export.rs`, `export_pdf.rs`. |  | [Export](build/features.html#sharing), one output and use case per format, current draft and image handling. |
-| 36 | Native Mac commands, app bundle/DMG and local build path. `windowing.rs`, Cargo and Tauri configuration, README. | Yes | [Controls](build/features.html#controls) and [Build](build/index.html#try). |
+| 1 | Open a chosen existing directory for browsing and editing. Native picker and scoped directory in `notebook.rs`. | Yes | [Folders](../features.html#folders) and getting started. |
+| 2 | Plain local Markdown usable from Finder, other editors, backup and external Git. `notebook.rs`, `main.rs`, ARCHITECTURE. | Yes | [Files](../features.html#files) explains what travels with the files and what is app state. |
+| 3 | Multiple open roots, active notebook switching, Close Folder and restoration. `desktop/main.js`, `notebook.rs`. |  | [Folders](../features.html#folders) explains independent scopes and persistence. |
+| 4 | Three-pane layout, branch navigation and parent folder navigation. `desktop/index.html`, `desktop/main.js`. |  | [Folders](../features.html#folders) and editor screenshot. |
+| 5 | Count modes for direct and recursive notes. `renderTree`. |  | [Folders](../features.html#folders). |
+| 6 | Filenames, snippets and optional dates. `renderList`, native preview extraction. |  | [Folders](../features.html#folders) and editor screenshot. |
+| 7 | Name, modified and created sorts, both directions, and pins ahead of sorting. `sortedDocuments`. |  | [Folders](../features.html#folders). |
+| 8 | Create notes with optional heading and tags, and create folders. `desktop/main.js`, `notebook.rs`. |  | [Folders](../features.html#folders) context panel. |
+| 9 | Rename and duplicate notes, reveal items in Finder, send files and folders to Trash. `desktop/main.js`, native no-overwrite file operations. |  | [Folders](../features.html#folders). |
+| 10 | Move or rename subfolders, drag notes and folders to destinations within a root. `moveItem`, `renderTree`. |  | [Folders](../features.html#folders) distinguishes physical moves. |
+| 11 | Context actions by pointer or keyboard, focus restoration on dismissal. `openContext`, keyboard handler. |  | [Folders](../features.html#folders) shortcode and actions. |
+| 12 | Command- and Shift-selection, stack with one active editor. `renderSelection`, browser tests. |  | [Folders](../features.html#folders) reference workflow. |
+| 13 | Separate editable windows, Keep on Top and editing ownership with history handoff. `windowing.rs`, `reader.js`, `drafts.js`. | Yes | [Folders](../features.html#folders), including separate-window coordination. |
+| 14 | Hybrid rendering with current-line syntax and multiline/block exceptions. `reader.js`, editor tests and EDITOR_EVALUATION. |  | [Writing](../features.html#writing) interactive example and live screenshot. |
+| 15 | Whole-source mode without rewriting, shared draft and undo. `reader.js` source toggle and tests. | Yes | [Writing](../features.html#writing). |
+| 16 | Prose syntax, lists, rules, blockquotes, links, code, tables, selections, rendered checkboxes and supported local images. Editor tests, `reader.js`, `desktop.vite.config.js`. |  | [Formatting](../features.html#formatting) gives examples and documents math as an export feature. |
+| 17 | Image import with local relative references, supported types and retained asset on undo. `reader.js`, `notebook.rs`. |  | [Writing](../features.html#writing) explains asset location and undo. |
+| 18 | Rich clipboard conversion, plain paste, and Finder basename paste. `editor-tools.js`, `reader.js`, `windowing.rs`. |  | [Writing](../features.html#writing). |
+| 19 | Arithmetic suggestions, earlier named values and acceptance as plain source. `prototype/editor-tools.js` connected from desktop reader. |  | [Writing](../features.html#writing) draft budget use case. |
+| 20 | Per-note find/replacement and case, whole-word and regex controls. `reader.js`. |  | [Search](../features.html#references) and shortcuts. |
+| 21 | Word, character, paragraph and reading statistics plus file dates. `reader.js`, `indexer.js`. |  | [Writing](../features.html#writing). |
+| 22 | System/light/dark, installed fonts, size, spacing, margins, maximum width and Settings. `preferences.js`, `main.js`, `index.html`. | Yes | [Writing](../features.html#writing), with practical page widths. |
+| 23 | Pane resizing and visibility, focus, line numbers, persistent sidebar settings and reordering. `main.js`, `preferences.js`. |  | [Writing](../features.html#writing) and controls. |
+| 24 | Fixed ISO date and relative entry suggestions, Insert Date and clickable dates. `date-entry.js`, `shared/date-words.js`, `reader.js`. | Yes | [Dates](../features.html#dates) with sample markup. |
+| 25 | Notebook calendar with date dots, month/year jumping, Today, matching notes and paths. `calendar.js`, `main.js`, indexer tests. | Yes | [Dates](../features.html#dates), actual calendar capture. |
+| 26 | Dated events in Agenda, order and file-line navigation. `renderSchedule`, `indexer.js`. | Yes | [Dates](../features.html#dates). |
+| 27 | Global open-checkbox groups, jump to source, editable completion and undo. `renderSchedule`, `toggleTask`, `reader.js`. | Yes | [Dates](../features.html#dates) plus task demo. Read-only session overrides are explained in the Tasks discussion. |
+| 28 | Wikilink title/filename/path resolution, display labels and manual maintenance on moves and renames. `resolveWiki`, rename handler, README. | Yes | [Links](../features.html#references), with an example and the rename boundary. |
+| 29 | Body and YAML tags, sidebar filter, tagging on creation and previewed multi-note tag editing. `indexer.js`, `main.js`. | Yes | [Links](../features.html#references) and note creation. |
+| 30 | Resizable YAML Properties, structured values, insert/remove rows and guarded edits. `properties.js`, `reader.js`. |  | [Links](../features.html#references). |
+| 31 | Notebook search by path and content, whole-word mode, snippets and source location. `notebook.rs`, `main.js`. | Yes | [Search](../features.html#references) explains the two search scopes. |
+| 32 | Autosave/manual save, supported source representation and atomic swap. `drafts.js`, `notebook/save.rs`. |  | [Files](../features.html#files) and technical disclosure. |
+| 33 | External polling and manual refresh, disk conflicts, retained drafts, recovery records. `drafts.js`, `main.js`, `notebook/save.rs`. |  | [Files](../features.html#files) and keyboard controls. |
+| 34 | Scoped access, offline bundle, in-memory derived index, index and reader limits. ARCHITECTURE, `notebook.rs`, `tauri.conf.json`. |  | [Files](../features.html#files). |
+| 35 | HTML, PDF with layout controls, Word, EPUB, TextBundle and Plain Text. Export menu, `desktop/export/`, `export.rs`, `export_pdf.rs`. |  | [Export](../features.html#sharing), one output and use case per format, current draft and image handling. |
+| 36 | Native Mac commands, app bundle/DMG and local build path. `windowing.rs`, Cargo and Tauri configuration, README. | Yes | [Controls](../features.html#controls) and [Build](../index.html#try). |
 
 Baseline coverage by this grouping is 13 of 36. Final coverage is 36 of 36. Planned or unverified product behavior stays out of the homepage. This includes automatic wikilink rewriting, external-file launch routing, and editor math and diagrams disabled by the desktop build aliases. Low-level IPC, test-only fixtures, Rust journal format, dependency versions, and performance measurements are engineering details outside the product presentation. Large-index and filesystem prerequisites are disclosed because they affect normal workflows.
 
