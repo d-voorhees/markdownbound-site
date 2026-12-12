@@ -4,19 +4,26 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - name: Trigger Cloudways Git Pull
-        run: |
-          curl -f -X POST "https://cloudways.com" \
-            -H "Authorization: Bearer ${{ secrets.CLOUDWAYS_API_KEY }}" \
-            -H "Content-Type: application/json" \
-            -d '{
-              "server_id": "${{ secrets.CLOUDWAYS_SERVER_ID }}",
-              "app_id": "${{ secrets.CLOUDWAYS_APP_ID }}",
-              "branch_name": "main"
-            }'
 
+    steps:
+      - name: Deploy to Cloudways
+        env:
+          CLOUDWAYS_ACCESS_TOKEN: ${{ secrets.CLOUDWAYS_ACCESS_TOKEN }}
+          CLOUDWAYS_SERVER_ID: ${{ secrets.CLOUDWAYS_SERVER_ID }}
+          CLOUDWAYS_APP_ID: ${{ secrets.CLOUDWAYS_APP_ID }}
+        run: |
+          curl --fail-with-body --show-error --silent \
+            --request POST \
+            --url "https://api.cloudways.com/api/v1/git/pull" \
+            --header "Authorization: Bearer $CLOUDWAYS_ACCESS_TOKEN" \
+            --header "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "server_id=$CLOUDWAYS_SERVER_ID" \
+            --data-urlencode "app_id=$CLOUDWAYS_APP_ID" \
+            --data-urlencode "git_url=git@github.com:d-voorhees/markdownbound-site.git" \
+            --data-urlencode "branch_name=main" \
+            --data-urlencode "deploy_path="
